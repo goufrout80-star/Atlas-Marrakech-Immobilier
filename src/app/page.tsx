@@ -13,6 +13,7 @@ import { PropertyCard } from '@/components/property/PropertyCard';
 import { Property } from '@/types';
 import { useSiteConfig } from '@/context/SiteConfigContext';
 import { useAuth } from '@/context/AuthContext';
+import { useI18n } from '@/context/I18nContext';
 
 const FEATURED_PROPERTIES: Property[] = [
   {
@@ -152,6 +153,7 @@ export default function HomePage() {
   const heroRef = useRef(null);
   const { isEditMode, config, updateHeroImage } = useSiteConfig();
   const { user, isAuthenticated } = useAuth();
+  const { t } = useI18n();
   const isAdmin = isAuthenticated && user?.role === 'admin';
 
   // Editable Image Wrapper
@@ -293,7 +295,7 @@ export default function HomePage() {
                 transition={{ duration: 0.6 }}
                 className="text-[#7D8471] text-sm tracking-wide mb-6"
               >
-                Luxury Real Estate
+                {t('hero.title')}
               </motion.p>
 
               {/* Main Headline */}
@@ -303,11 +305,7 @@ export default function HomePage() {
                 transition={{ duration: 0.8, delay: 0.1 }}
                 className="font-display text-[3.5rem] md:text-[4.5rem] lg:text-[5rem] text-[#1A1A1A] leading-[1.05] tracking-tight mb-8"
               >
-                Find your
-                <br />
-                perfect
-                <br />
-                <span className="italic text-[#7D8471]">place</span>
+                {t('hero.title')}
               </motion.h1>
 
               {/* Description */}
@@ -317,7 +315,7 @@ export default function HomePage() {
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="text-[#4A4A4A] text-lg leading-relaxed max-w-sm mb-10"
               >
-                Curated properties for modern living. Simple search, exceptional homes.
+                {t('hero.subtitle')}
               </motion.p>
 
               {/* Search Box - Clean */}
@@ -339,7 +337,7 @@ export default function HomePage() {
                           : 'text-[#999] hover:text-[#4A4A4A]'
                       }`}
                     >
-                      {tab === 'buy' ? 'Buy' : 'Rent'}
+                      {tab === 'buy' ? t('common.buy') : t('common.rent')}
                       {activeTab === tab && (
                         <motion.div 
                           layoutId="tab-indicator"
@@ -355,7 +353,7 @@ export default function HomePage() {
                   <div className="flex-1 relative">
                     <input
                       type="text"
-                      placeholder="City or neighborhood..."
+                      placeholder={t('hero.search_placeholder')}
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       className="w-full px-0 py-3 bg-transparent border-b border-[#EDE9E3] text-[#1A1A1A] placeholder:text-[#BEBEBE] focus:outline-none focus:border-[#1A1A1A] transition-colors text-lg"
@@ -381,9 +379,9 @@ export default function HomePage() {
                 className="flex gap-10 mt-16 pt-10 border-t border-[#EDE9E3]"
               >
                 {[
-                  { value: 500, suffix: '+', label: 'Properties' },
-                  { value: 25, suffix: '+', label: 'Cities' },
-                  { value: 98, suffix: '%', label: 'Satisfaction' },
+                  { value: 500, suffix: '+', label: t('common.properties') },
+                  { value: 25, suffix: '+', label: t('search.location') },
+                  { value: 98, suffix: '%', label: t('common.success') },
                 ].map((stat, i) => (
                   <div key={i}>
                     <div className="font-display text-3xl text-[#1A1A1A] tracking-tight">
@@ -458,8 +456,8 @@ export default function HomePage() {
                     <Home className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <div className="text-sm font-medium text-[#1A1A1A]">3,200+ Listings</div>
-                    <div className="text-xs text-[#7D8471]">Available now</div>
+                    <div className="text-sm font-medium text-[#1A1A1A]">{t('common.properties')}</div>
+                    <div className="text-xs text-[#7D8471]">{t('common.view_details')}</div>
                   </div>
                 </div>
               </motion.div>
@@ -488,18 +486,18 @@ export default function HomePage() {
               <div className="flex items-center gap-3 mb-4">
                 <div className="line-accent" />
                 <span className="text-sm font-medium tracking-[0.2em] uppercase text-[#7D8471]">
-                  Categories
+                  {t('search.filter_by')}
                 </span>
               </div>
               <h2 className="font-display text-4xl md:text-5xl text-[#1A1A1A] text-editorial">
-                Browse by type
+                {t('search.property_type')}
               </h2>
             </div>
             <Link 
               href="/properties" 
               className="elegant-underline text-[#2D2D2D] font-medium flex items-center gap-2 group"
             >
-              View all properties
+              {t('property.view_all')}
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </motion.div>
@@ -544,19 +542,19 @@ export default function HomePage() {
               <div className="flex items-center gap-3 mb-4">
                 <div className="line-accent" />
                 <span className="text-sm font-medium tracking-[0.2em] uppercase text-[#7D8471]">
-                  Curated Selection
+                  {t('common.properties')}
                 </span>
               </div>
               <h2 className="font-display text-4xl md:text-5xl text-[#1A1A1A] text-editorial">
-                Featured properties
+                {t('property.property_details')}
               </h2>
               <p className="mt-4 text-[#4A4A4A] max-w-md">
-                Handpicked homes that exemplify quality, design, and exceptional living.
+                {t('hero.subtitle')}
               </p>
             </div>
             <Link href="/properties?featured=true">
               <button className="px-6 py-3 bg-[#2D2D2D] text-white rounded-lg font-medium flex items-center gap-2 hover:bg-[#1A1A1A] transition-colors group">
-                View All
+                {t('property.view_all')}
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
             </Link>
@@ -684,13 +682,13 @@ export default function HomePage() {
                     whileTap={{ scale: 0.98 }}
                     className="px-8 py-4 bg-white text-[#1A1A1A] font-medium flex items-center gap-3 hover:bg-[#F8F6F3] transition-colors group"
                   >
-                    Browse Properties
+                    {t('common.browse_homes')}
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </motion.button>
                 </Link>
                 <Link href="/login">
                   <button className="px-8 py-4 border border-white/20 text-white font-medium hover:bg-white/5 hover:border-white/30 transition-all">
-                    Contact Us
+                    {t('common.contact')}
                   </button>
                 </Link>
               </div>
