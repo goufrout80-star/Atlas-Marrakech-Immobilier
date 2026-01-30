@@ -70,7 +70,9 @@ export default function SellPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#FDFCFA] pt-20">
+    <div className="min-h-screen bg-[#FDFCFA]">
+      <Navbar />
+      <main className="pt-20">
       {/* Hero */}
       <section className="py-16 lg:py-24 bg-[#1A1A1A] relative overflow-hidden">
         <div className="absolute inset-0 opacity-20">
@@ -370,6 +372,8 @@ export default function SellPage() {
           </form>
         </div>
       </section>
-    </main>
+      </main>
+      <Footer />
+    </div>
   );
 }

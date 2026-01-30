@@ -84,7 +84,9 @@ export default function ValuationPage() {
 
   if (showResult) {
     return (
-      <main className="min-h-screen bg-[#FDFCFA] pt-20">
+      <div className="min-h-screen bg-[#FDFCFA]">
+      <Navbar />
+      <main className="pt-20">
         <section className="py-16 lg:py-24">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
@@ -186,11 +188,15 @@ export default function ValuationPage() {
           </div>
         </section>
       </main>
+      <Footer />
+    </div>
     );
   }
 
   return (
-    <main className="min-h-screen bg-[#FDFCFA] pt-20">
+    <div className="min-h-screen bg-[#FDFCFA]">
+      <Navbar />
+      <main className="pt-20">
       {/* Hero */}
       <section className="py-16 lg:py-20 bg-[#1A1A1A]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -481,6 +487,8 @@ export default function ValuationPage() {
           )}
         </div>
       </section>
-    </main>
+      </main>
+      <Footer />
+    </div>
   );
 }

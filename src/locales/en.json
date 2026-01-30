@@ -86,7 +86,8 @@
     "share": "Share",
     "similar_properties": "Similar Properties",
     "property_details": "Property Details",
-    "view_all": "View All Properties"
+    "view_all": "View All Properties",
+    "add_property": "Add Property"
   },
   "search": {
     "filter_by": "Filter By",

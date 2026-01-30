@@ -84,7 +84,9 @@ export default function SellingGuidePage() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#FDFCFA] pt-20">
+    <div className="min-h-screen bg-[#FDFCFA]">
+      <Navbar />
+      <main className="pt-20">
       {/* Hero */}
       <section className="py-16 lg:py-24 bg-[#1A1A1A]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -370,6 +372,8 @@ export default function SellingGuidePage() {
           </div>
         </div>
       </section>
-    </main>
+      </main>
+      <Footer />
+    </div>
   );
 }
