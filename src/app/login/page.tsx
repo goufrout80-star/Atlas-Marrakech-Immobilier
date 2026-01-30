@@ -53,9 +53,9 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen bg-[#FDFCFA]">
       <Navbar />
-      <div className="flex pt-20">
+      <div className="flex min-h-[calc(100vh-72px)] pt-[72px]">
         {/* Left side - Branding */}
-        <div className="hidden lg:flex lg:w-1/2 bg-[#1A1A1A] p-12 flex-col justify-between relative overflow-hidden">
+        <div className="hidden lg:flex lg:w-1/2 bg-[#1A1A1A] p-12 flex-col justify-between relative overflow-hidden min-h-full">
           {/* Decorative elements */}
           <div className="absolute top-0 right-0 w-96 h-96 bg-[#8B1538]/5 rounded-full blur-3xl" />
           <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#7D8471]/10 rounded-full blur-3xl" />
@@ -105,7 +105,7 @@ export default function LoginPage() {
         </div>
 
         {/* Right side - Login Form */}
-        <div className="w-full lg:w-1/2 flex items-center justify-center p-8">
+        <div className="w-full lg:w-1/2 flex items-center justify-center p-8 min-h-full">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
