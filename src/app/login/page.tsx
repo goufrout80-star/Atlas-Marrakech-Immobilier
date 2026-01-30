@@ -71,30 +71,30 @@ export default function LoginPage() {
           <div className="relative z-10 space-y-8">
             <div>
               <span className="text-[#8B1538] text-xs tracking-[0.3em] uppercase mb-4 block">
-                Welcome Back
+                {t('auth.welcome_back')}
               </span>
               <h1 className="font-display text-4xl lg:text-5xl text-white leading-[1.1]">
-                Find Your Perfect<br />
-                <span className="italic text-white/70">Place to Call Home</span>
+                {t('auth.find_perfect_place')}<br />
+                <span className="italic text-white/70">{t('auth.place_to_call_home')}</span>
               </h1>
             </div>
             <p className="text-white/50 text-lg max-w-md leading-relaxed">
-              Discover thousands of curated properties for sale and rent. Your dream home is just a few clicks away.
+              {t('auth.discover_properties')}
             </p>
             
             {/* Stats */}
             <div className="grid grid-cols-3 gap-6 pt-8 border-t border-white/10">
               <div>
                 <div className="font-display text-3xl text-white">500+</div>
-                <div className="text-white/40 text-sm mt-1">Properties</div>
+                <div className="text-white/40 text-sm mt-1">{t('auth.properties_count')}</div>
               </div>
               <div>
                 <div className="font-display text-3xl text-white">50+</div>
-                <div className="text-white/40 text-sm mt-1">Expert Agents</div>
+                <div className="text-white/40 text-sm mt-1">{t('auth.expert_agents')}</div>
               </div>
               <div>
                 <div className="font-display text-3xl text-white">1000+</div>
-                <div className="text-white/40 text-sm mt-1">Happy Clients</div>
+                <div className="text-white/40 text-sm mt-1">{t('auth.happy_clients')}</div>
               </div>
             </div>
           </div>
@@ -123,10 +123,10 @@ export default function LoginPage() {
 
             <div>
               <span className="text-[#7D8471] text-xs tracking-[0.3em] uppercase mb-4 block">
-                Sign In
+                {t('auth.sign_in')}
               </span>
-              <h2 className="font-display text-3xl text-[#1A1A1A] mb-2">Welcome Back</h2>
-              <p className="text-[#4A4A4A] mb-8">Enter your credentials to access your account</p>
+              <h2 className="font-display text-3xl text-[#1A1A1A] mb-2">{t('auth.welcome_back')}</h2>
+              <p className="text-[#4A4A4A] mb-8">{t('auth.enter_credentials')}</p>
 
               {error && (
                 <motion.div
@@ -142,11 +142,11 @@ export default function LoginPage() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
                   <label className="block text-xs tracking-wide uppercase text-[#4A4A4A] mb-2">
-                    Username
+                    {t('auth.username')}
                   </label>
                   <input
                     type="text"
-                    placeholder="Enter your username"
+                    placeholder={t('auth.enter_username')}
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     autoComplete="username"
@@ -156,12 +156,12 @@ export default function LoginPage() {
 
                 <div>
                   <label className="block text-xs tracking-wide uppercase text-[#4A4A4A] mb-2">
-                    Password
+                    {t('auth.password')}
                   </label>
                   <div className="relative">
                     <input
                       type={showPassword ? 'text' : 'password'}
-                      placeholder="Enter your password"
+                      placeholder={t('auth.enter_password')}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       autoComplete="current-password"
@@ -186,7 +186,7 @@ export default function LoginPage() {
                     <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                   ) : (
                     <>
-                      Sign In
+                      {t('auth.sign_in')}
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </>
                   )}
@@ -195,7 +195,7 @@ export default function LoginPage() {
 
               {/* Demo credentials */}
               <div className="mt-10 p-5 bg-[#F8F6F3] border border-[#EDE9E3]">
-                <p className="text-xs tracking-wide uppercase text-[#7D8471] mb-4">Demo Credentials</p>
+                <p className="text-xs tracking-wide uppercase text-[#7D8471] mb-4">{t('auth.demo_credentials')}</p>
                 <div className="space-y-3 text-sm">
                   <div className="flex justify-between items-center">
                     <span className="text-[#4A4A4A]">Admin:</span>
@@ -219,7 +219,7 @@ export default function LoginPage() {
                 className="text-[#7D8471] hover:text-[#1A1A1A] transition-colors text-sm flex items-center gap-2"
               >
                 <ArrowLeft className="w-4 h-4" />
-                Back to Home
+                {t('auth.back_to_home')}
               </Link>
             </div>
           </motion.div>
