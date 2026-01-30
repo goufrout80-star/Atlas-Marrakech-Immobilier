@@ -127,21 +127,21 @@ const agents: Agent[] = [
   },
 ];
 
-const locations = ['All Locations', 'Marrakech', 'Casablanca', 'Rabat', 'Tangier'];
-const specialties = ['All Specialties', 'Luxury Villas', 'Apartments', 'Commercial', 'Riads', 'Investment Properties'];
-
 export default function AgentsPage() {
+  const { t } = useI18n();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedLocation, setSelectedLocation] = useState('All Locations');
   const [selectedSpecialty, setSelectedSpecialty] = useState('All Specialties');
   const [showFilters, setShowFilters] = useState(false);
 
+  const locations = [t('agents.all_locations'), ...new Set(agents.map(a => a.location))];
+  const specialties = [t('agents.all_specialties'), ...new Set(agents.flatMap(a => a.specialties))];
+
   const filteredAgents = agents.filter(agent => {
     const matchesSearch = agent.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          agent.bio.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesLocation = selectedLocation === 'All Locations' || agent.location === selectedLocation;
-    const matchesSpecialty = selectedSpecialty === 'All Specialties' || 
-                            agent.specialties.some(s => s.includes(selectedSpecialty.replace('All Specialties', '')));
+    const matchesLocation = selectedLocation === t('agents.all_locations') || agent.location === selectedLocation;
+    const matchesSpecialty = selectedSpecialty === t('agents.all_specialties') || agent.specialties.includes(selectedSpecialty);
     return matchesSearch && matchesLocation && matchesSpecialty;
   });
 
@@ -157,7 +157,7 @@ export default function AgentsPage() {
             animate={{ opacity: 1, y: 0 }}
             className="text-[#8B1538] text-xs tracking-[0.3em] uppercase mb-4 block"
           >
-            Our Team
+            {t('agents.our_team')}
           </motion.span>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -165,7 +165,7 @@ export default function AgentsPage() {
             transition={{ delay: 0.1 }}
             className="font-display text-4xl md:text-5xl lg:text-6xl text-white mb-6"
           >
-            Find Your Agent
+            {t('agents.find_your_agent')}
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -173,8 +173,7 @@ export default function AgentsPage() {
             transition={{ delay: 0.2 }}
             className="text-white/60 max-w-2xl mx-auto text-lg"
           >
-            Connect with experienced real estate professionals who understand your needs
-            and know the market inside out.
+            {t('agents.hero_description')}
           </motion.p>
         </div>
       </section>
@@ -187,7 +186,7 @@ export default function AgentsPage() {
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#7D8471]" />
               <input
                 type="text"
-                placeholder="Search agents by name..."
+                placeholder={t('agents.search_placeholder')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-12 pr-4 py-3 bg-[#F8F6F3] border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#8B1538] transition-colors"
@@ -198,7 +197,7 @@ export default function AgentsPage() {
               className="md:hidden flex items-center justify-center gap-2 px-4 py-3 border border-[#EDE9E3] text-[#1A1A1A]"
             >
               <Filter className="w-5 h-5" />
-              Filters
+              {t('agents.filters')}
             </button>
             <div className={`${showFilters ? 'flex' : 'hidden'} md:flex flex-col md:flex-row gap-4`}>
               <select
@@ -229,10 +228,10 @@ export default function AgentsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
-              { icon: Users, value: '50+', label: 'Expert Agents' },
-              { icon: Home, value: '2,500+', label: 'Properties Sold' },
-              { icon: Star, value: '4.9', label: 'Average Rating' },
-              { icon: Award, value: '15+', label: 'Years Experience' },
+              { icon: Users, value: '50+', label: t('agents.expert_agents') },
+              { icon: Home, value: '2,500+', label: t('agents.properties_sold') },
+              { icon: Star, value: '4.9', label: t('agents.average_rating') },
+              { icon: Award, value: '15+', label: t('agents.years_experience') },
             ].map((stat, idx) => (
               <div key={idx} className="text-center">
                 <stat.icon className="w-8 h-8 text-[#8B1538] mx-auto mb-3" />
@@ -284,12 +283,12 @@ export default function AgentsPage() {
                   <div className="flex items-center gap-4 py-4 border-t border-[#EDE9E3] mb-4">
                     <div className="text-center flex-1">
                       <p className="font-display text-lg text-[#1A1A1A]">{agent.propertiesSold}</p>
-                      <p className="text-xs text-[#7D8471]">Properties Sold</p>
+                      <p className="text-xs text-[#7D8471]">{t('agents.properties_sold')}</p>
                     </div>
                     <div className="w-px h-8 bg-[#EDE9E3]" />
                     <div className="text-center flex-1">
                       <p className="font-display text-lg text-[#1A1A1A]">{agent.yearsExperience}</p>
-                      <p className="text-xs text-[#7D8471]">Years Exp.</p>
+                      <p className="text-xs text-[#7D8471]">{t('agents.years_exp')}</p>
                     </div>
                   </div>
 
@@ -309,21 +308,21 @@ export default function AgentsPage() {
                       className="flex-1 py-3 border border-[#EDE9E3] text-[#1A1A1A] text-sm font-medium flex items-center justify-center gap-2 hover:border-[#8B1538] hover:text-[#8B1538] transition-colors"
                     >
                       <Phone className="w-4 h-4" />
-                      Call
+                      {t('agents.call')}
                     </a>
                     <a
                       href={`mailto:${agent.email}`}
                       className="flex-1 py-3 border border-[#EDE9E3] text-[#1A1A1A] text-sm font-medium flex items-center justify-center gap-2 hover:border-[#8B1538] hover:text-[#8B1538] transition-colors"
                     >
                       <Mail className="w-4 h-4" />
-                      Email
+                      {t('agents.email')}
                     </a>
                     <Link
                       href={`/contact?agent=${agent.id}`}
                       className="flex-1 py-3 bg-[#8B1538] text-white text-sm font-medium flex items-center justify-center gap-2 hover:bg-[#6B0F2B] transition-colors"
                     >
                       <MessageSquare className="w-4 h-4" />
-                      Contact
+                      {t('agents.contact')}
                     </Link>
                   </div>
                 </div>
@@ -334,16 +333,16 @@ export default function AgentsPage() {
           {filteredAgents.length === 0 && (
             <div className="text-center py-16">
               <Users className="w-12 h-12 text-[#7D8471] mx-auto mb-4" />
-              <p className="text-[#7D8471] text-lg">No agents found matching your criteria.</p>
+              <p className="text-[#7D8471] text-lg">{t('agents.no_agents_found')}</p>
               <button
                 onClick={() => {
                   setSearchQuery('');
-                  setSelectedLocation('All Locations');
-                  setSelectedSpecialty('All Specialties');
+                  setSelectedLocation(t('agents.all_locations'));
+                  setSelectedSpecialty(t('agents.all_specialties'));
                 }}
                 className="mt-4 text-[#8B1538] font-medium hover:underline"
               >
-                Clear filters
+                {t('agents.clear_filters')}
               </button>
             </div>
           )}
@@ -353,16 +352,15 @@ export default function AgentsPage() {
       {/* Join Team CTA */}
       <section className="py-16 bg-[#1A1A1A]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="font-display text-3xl text-white mb-4">Join Our Team</h2>
+          <h2 className="font-display text-3xl text-white mb-4">{t('agents.join_team')}</h2>
           <p className="text-white/60 mb-8 max-w-2xl mx-auto">
-            Are you a talented real estate professional? We're always looking for
-            exceptional agents to join the Palais Rouge family.
+            {t('agents.join_team_description')}
           </p>
           <Link
             href="/contact?subject=careers"
             className="inline-flex items-center gap-2 px-6 py-3 bg-[#8B1538] text-white font-medium hover:bg-[#6B0F2B] transition-colors"
           >
-            Apply Now
+            {t('agents.apply_now')}
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
