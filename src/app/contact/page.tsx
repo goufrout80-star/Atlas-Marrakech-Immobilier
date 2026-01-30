@@ -8,8 +8,10 @@ import {
 } from 'lucide-react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { useI18n } from '@/context/I18nContext';
 
 export default function ContactPage() {
+  const { t } = useI18n();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -33,31 +35,31 @@ export default function ContactPage() {
   const contactInfo = [
     {
       icon: MapPin,
-      title: 'Visit Us',
+      title: t('contact.address'),
       details: ['Bd Abdelkrim Al Khattabi', 'Marrakech 40000, Morocco'],
     },
     {
       icon: Phone,
-      title: 'Call Us',
+      title: t('contact.phone'),
       details: ['+212 524 43 00 00', '+212 524 43 00 01'],
     },
     {
       icon: Mail,
-      title: 'Email Us',
+      title: t('contact.email'),
       details: ['contact@palaisrouge.ma', 'support@palaisrouge.ma'],
     },
     {
       icon: Clock,
-      title: 'Working Hours',
+      title: t('contact.office_hours'),
       details: ['Mon - Fri: 9:00 AM - 6:00 PM', 'Sat: 10:00 AM - 4:00 PM'],
     },
   ];
 
   const inquiryTypes = [
-    { id: 'general', label: 'General Inquiry', icon: MessageSquare },
-    { id: 'buying', label: 'Buying a Property', icon: Building2 },
-    { id: 'selling', label: 'Selling a Property', icon: Briefcase },
-    { id: 'agent', label: 'Become an Agent', icon: Users },
+    { id: 'general', label: t('contact.message'), icon: MessageSquare },
+    { id: 'buying', label: t('common.buy'), icon: Building2 },
+    { id: 'selling', label: t('common.sell'), icon: Briefcase },
+    { id: 'agent', label: t('agents.find_agent'), icon: Users },
   ];
 
   if (submitted) {
@@ -72,15 +74,15 @@ export default function ContactPage() {
           >
             <Send className="w-10 h-10 text-[#8B1538]" />
           </motion.div>
-          <h1 className="font-display text-3xl text-[#1A1A1A] mb-4">Message Sent!</h1>
+          <h1 className="font-display text-3xl text-[#1A1A1A] mb-4">{t('common.success')}</h1>
           <p className="text-[#7D8471] mb-8">
-            Thank you for contacting us. Our team will get back to you within 24 hours.
+            {t('contact.send_message')}
           </p>
           <a
             href="/"
             className="inline-flex items-center gap-2 px-6 py-3 bg-[#8B1538] text-white font-medium hover:bg-[#6B0F2B] transition-colors"
           >
-            Back to Home
+            {t('common.back')}
             <ArrowRight className="w-4 h-4" />
           </a>
         </main>
@@ -102,7 +104,7 @@ export default function ContactPage() {
               animate={{ opacity: 1, y: 0 }}
               className="text-[#8B1538] text-xs tracking-[0.3em] uppercase mb-4 block"
             >
-              Get in Touch
+              {t('contact.get_in_touch')}
             </motion.span>
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
@@ -110,7 +112,7 @@ export default function ContactPage() {
               transition={{ delay: 0.1 }}
               className="font-display text-4xl md:text-5xl lg:text-6xl text-white mb-6"
             >
-              Contact Us
+              {t('contact.contact_us')}
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -118,8 +120,7 @@ export default function ContactPage() {
               transition={{ delay: 0.2 }}
               className="text-white/60 max-w-2xl mx-auto text-lg"
             >
-              Have a question or need assistance? Our team of experts is here to help you
-              find your perfect property.
+              {t('hero.subtitle')}
             </motion.p>
           </div>
         </section>
@@ -155,16 +156,16 @@ export default function ContactPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
               {/* Form */}
               <div>
-                <h2 className="font-display text-3xl text-[#1A1A1A] mb-2">Send us a Message</h2>
+                <h2 className="font-display text-3xl text-[#1A1A1A] mb-2">{t('contact.send_message')}</h2>
                 <p className="text-[#7D8471] mb-8">
-                  Fill out the form below and we'll get back to you as soon as possible.
+                  {t('contact.your_message')}
                 </p>
 
                 <form onSubmit={handleSubmit} className="space-y-6">
                   {/* Inquiry Type */}
                   <div>
                     <label className="block text-xs tracking-wide uppercase text-[#7D8471] mb-3">
-                      What can we help you with?
+                      {t('contact.message')}
                     </label>
                     <div className="grid grid-cols-2 gap-3">
                       {inquiryTypes.map((type) => (
@@ -189,7 +190,7 @@ export default function ContactPage() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                       <label className="block text-xs tracking-wide uppercase text-[#7D8471] mb-2">
-                        Full Name *
+                        {t('contact.your_name')} *
                       </label>
                       <input
                         type="text"
@@ -202,7 +203,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <label className="block text-xs tracking-wide uppercase text-[#7D8471] mb-2">
-                        Email Address *
+                        {t('contact.your_email')} *
                       </label>
                       <input
                         type="email"
@@ -219,7 +220,7 @@ export default function ContactPage() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                       <label className="block text-xs tracking-wide uppercase text-[#7D8471] mb-2">
-                        Phone Number
+                        {t('contact.your_phone')}
                       </label>
                       <input
                         type="tel"
@@ -231,7 +232,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <label className="block text-xs tracking-wide uppercase text-[#7D8471] mb-2">
-                        Subject *
+                        {t('contact.message')} *
                       </label>
                       <input
                         type="text"
@@ -247,7 +248,7 @@ export default function ContactPage() {
                   {/* Message */}
                   <div>
                     <label className="block text-xs tracking-wide uppercase text-[#7D8471] mb-2">
-                      Message *
+                      {t('contact.your_message')} *
                     </label>
                     <textarea
                       value={formData.message}
@@ -267,12 +268,12 @@ export default function ContactPage() {
                     {isSubmitting ? (
                       <>
                         <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                        Sending...
+                        {t('common.loading')}
                       </>
                     ) : (
                       <>
                         <Send className="w-5 h-5" />
-                        Send Message
+                        {t('contact.send_message')}
                       </>
                     )}
                   </button>
@@ -281,9 +282,9 @@ export default function ContactPage() {
 
               {/* Map Placeholder */}
               <div>
-                <h2 className="font-display text-3xl text-[#1A1A1A] mb-2">Our Location</h2>
+                <h2 className="font-display text-3xl text-[#1A1A1A] mb-2">{t('contact.address')}</h2>
                 <p className="text-[#7D8471] mb-8">
-                  Visit our office in the heart of Marrakech.
+                  {t('contact.contact_info')}
                 </p>
                 
                 <div className="bg-[#F8F6F3] border border-[#EDE9E3] h-80 flex items-center justify-center mb-6">
