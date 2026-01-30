@@ -13,6 +13,7 @@ import { PropertyCard } from '@/components/property/PropertyCard';
 import { Property, PropertyType, ListingType } from '@/types';
 import { useAuth } from '@/context/AuthContext';
 import { useProperties } from '@/context/PropertiesContext';
+import { useI18n } from '@/context/I18nContext';
 
 const ALL_PROPERTIES: Property[] = [
   {
@@ -212,6 +213,7 @@ const ALL_PROPERTIES: Property[] = [
 // Component for Add Property button (only visible to admin/agent)
 function AddPropertyButton() {
   const { user, isAuthenticated } = useAuth();
+  const { t } = useI18n();
   
   if (!isAuthenticated || (user?.role !== 'admin' && user?.role !== 'agent')) {
     return null;
@@ -221,7 +223,7 @@ function AddPropertyButton() {
     <Link href="/properties/new" className="mt-4 md:mt-0">
       <button className="px-6 py-3 bg-[#1A1A1A] text-white text-sm flex items-center gap-2 hover:bg-[#2D2D2D] transition-colors">
         <Plus className="w-4 h-4" />
-        Add New Property
+        {t('property.add_property')}
       </button>
     </Link>
   );
@@ -230,6 +232,7 @@ function AddPropertyButton() {
 function PropertiesContent() {
   const searchParams = useSearchParams();
   const { properties, isLoading: propertiesLoading } = useProperties();
+  const { t } = useI18n();
   const [showFilters, setShowFilters] = useState(false);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [favorites, setFavorites] = useState<string[]>([]);
@@ -304,10 +307,10 @@ function PropertiesContent() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div className="flex flex-col md:flex-row md:items-end md:justify-between">
               <div>
-                <span className="text-[#7D8471] text-xs tracking-[0.3em] uppercase mb-3 block">Explore</span>
-                <h1 className="font-display text-4xl md:text-5xl text-[#1A1A1A]">Find Your Property</h1>
+                <span className="text-[#7D8471] text-xs tracking-[0.3em] uppercase mb-3 block">{t('common.search')}</span>
+                <h1 className="font-display text-4xl md:text-5xl text-[#1A1A1A]">{t('hero.title')}</h1>
                 <p className="text-[#4A4A4A] mt-3">
-                  {sortedProperties.length} properties available
+                  {sortedProperties.length} {t('common.properties')}
                 </p>
               </div>
               <AddPropertyButton />
@@ -324,7 +327,7 @@ function PropertiesContent() {
                 <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#7D8471]" />
                 <input
                   type="text"
-                  placeholder="Search by city or neighborhood..."
+                  placeholder={t('hero.search_placeholder')}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full pl-12 pr-4 py-3 bg-[#F8F6F3] border border-[#EDE9E3] text-[#1A1A1A] placeholder:text-[#999] focus:outline-none focus:border-[#1A1A1A] transition-colors"
@@ -338,9 +341,9 @@ function PropertiesContent() {
                   onChange={(e) => setListingType(e.target.value)}
                   className="px-4 py-3 bg-[#F8F6F3] border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#1A1A1A] transition-colors"
                 >
-                  <option value="">Buy / Rent</option>
-                  <option value="BUY">Buy</option>
-                  <option value="RENT">Rent</option>
+                  <option value="">{t('common.buy')} / {t('common.rent')}</option>
+                  <option value="BUY">{t('common.buy')}</option>
+                  <option value="RENT">{t('common.rent')}</option>
                 </select>
 
                 <select
@@ -348,12 +351,12 @@ function PropertiesContent() {
                   onChange={(e) => setPropertyType(e.target.value)}
                   className="px-4 py-3 bg-[#F8F6F3] border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#1A1A1A] transition-colors"
                 >
-                  <option value="">Property Type</option>
-                  <option value="HOUSE">House</option>
-                  <option value="APARTMENT">Apartment</option>
-                  <option value="VILLA">Villa</option>
-                  <option value="COMMERCIAL">Commercial</option>
-                  <option value="LAND">Land</option>
+                  <option value="">{t('search.property_type')}</option>
+                  <option value="HOUSE">{t('property.house')}</option>
+                  <option value="APARTMENT">{t('property.apartment')}</option>
+                  <option value="VILLA">{t('property.villa')}</option>
+                  <option value="COMMERCIAL">{t('property.commercial')}</option>
+                  <option value="LAND">{t('property.land')}</option>
                 </select>
 
                 <button
@@ -365,7 +368,7 @@ function PropertiesContent() {
                   }`}
                 >
                   <SlidersHorizontal className="w-4 h-4" />
-                  Filters
+                  {t('search.filter_by')}
                 </button>
               </div>
             </div>
@@ -380,7 +383,7 @@ function PropertiesContent() {
               >
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-[#4A4A4A] mb-2">Min Price</label>
+                    <label className="block text-sm font-medium text-[#4A4A4A] mb-2">{t('search.min')}</label>
                     <input
                       type="number"
                       placeholder="$0"
@@ -390,7 +393,7 @@ function PropertiesContent() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-[#4A4A4A] mb-2">Max Price</label>
+                    <label className="block text-sm font-medium text-[#4A4A4A] mb-2">{t('search.max')}</label>
                     <input
                       type="number"
                       placeholder="No max"
@@ -400,13 +403,13 @@ function PropertiesContent() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-[#4A4A4A] mb-2">Bedrooms</label>
+                    <label className="block text-sm font-medium text-[#4A4A4A] mb-2">{t('search.bedrooms')}</label>
                     <select
                       value={bedrooms}
                       onChange={(e) => setBedrooms(e.target.value)}
                       className="w-full px-4 py-2.5 bg-[#F8F6F3] border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#1A1A1A]"
                     >
-                      <option value="">Any</option>
+                      <option value="">{t('search.any')}</option>
                       <option value="1">1+</option>
                       <option value="2">2+</option>
                       <option value="3">3+</option>
@@ -415,13 +418,13 @@ function PropertiesContent() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-[#4A4A4A] mb-2">Bathrooms</label>
+                    <label className="block text-sm font-medium text-[#4A4A4A] mb-2">{t('search.bathrooms')}</label>
                     <select
                       value={bathrooms}
                       onChange={(e) => setBathrooms(e.target.value)}
                       className="w-full px-4 py-2.5 bg-[#F8F6F3] border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#1A1A1A]"
                     >
-                      <option value="">Any</option>
+                      <option value="">{t('search.any')}</option>
                       <option value="1">1+</option>
                       <option value="2">2+</option>
                       <option value="3">3+</option>
@@ -436,7 +439,7 @@ function PropertiesContent() {
                       className="text-sm text-[#7D8471] hover:text-[#1A1A1A] transition-colors flex items-center gap-1"
                     >
                       <X className="w-4 h-4" />
-                      Clear All Filters
+                      {t('search.clear_filters')}
                     </button>
                   </div>
                 )}

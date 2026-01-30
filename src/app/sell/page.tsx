@@ -7,6 +7,9 @@ import {
   Home, DollarSign, Clock, Award, Phone, Mail
 } from 'lucide-react';
 import Link from 'next/link';
+import { Navbar } from '@/components/layout/Navbar';
+import { Footer } from '@/components/layout/Footer';
+import { useI18n } from '@/context/I18nContext';
 
 const steps = [
   {

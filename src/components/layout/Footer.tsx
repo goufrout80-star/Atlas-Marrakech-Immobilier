@@ -4,24 +4,26 @@ import React from 'react';
 import Link from 'next/link';
 import { Mail, Phone, MapPin, ArrowUpRight } from 'lucide-react';
 import { useSiteConfig } from '@/context/SiteConfigContext';
+import { useI18n } from '@/context/I18nContext';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
   const { config } = useSiteConfig();
+  const { t } = useI18n();
 
   const quickLinks = [
-    { label: 'All Properties', href: '/properties' },
-    { label: 'For Sale', href: '/properties?listingType=BUY' },
-    { label: 'For Rent', href: '/properties?listingType=RENT' },
-    { label: 'Advanced Search', href: '/search' },
+    { label: t('common.all_properties'), href: '/properties' },
+    { label: t('property.for_sale'), href: '/properties?listingType=BUY' },
+    { label: t('property.for_rent'), href: '/properties?listingType=RENT' },
+    { label: t('common.search'), href: '/search' },
   ];
 
   const propertyTypes = [
-    { label: 'Houses', href: '/properties?propertyType=HOUSE' },
-    { label: 'Apartments', href: '/properties?propertyType=APARTMENT' },
-    { label: 'Villas', href: '/properties?propertyType=VILLA' },
-    { label: 'Commercial', href: '/properties?propertyType=COMMERCIAL' },
-    { label: 'Land', href: '/properties?propertyType=LAND' },
+    { label: t('property.house'), href: '/properties?propertyType=HOUSE' },
+    { label: t('property.apartment'), href: '/properties?propertyType=APARTMENT' },
+    { label: t('property.villa'), href: '/properties?propertyType=VILLA' },
+    { label: t('property.commercial'), href: '/properties?propertyType=COMMERCIAL' },
+    { label: t('property.land'), href: '/properties?propertyType=LAND' },
   ];
 
   return (
@@ -45,8 +47,7 @@ export function Footer() {
                 </div>
               </Link>
               <p className="text-white/50 leading-relaxed max-w-md mb-8">
-                L'excellence immobilière depuis 1985. Découvrez des propriétés d'exception 
-                avec un service personnalisé et une expertise inégalée.
+                {t('footer.company_description')}
               </p>
               <div className="flex items-center gap-6">
                 {config.socialLinks.filter(link => link.enabled).map((link, index) => (
@@ -67,24 +68,24 @@ export function Footer() {
 
             {/* Newsletter */}
             <div className="flex flex-col justify-center">
-              <span className="text-[#8B1538] text-xs tracking-[0.3em] uppercase mb-4">Stay Updated</span>
+              <span className="text-[#8B1538] text-xs tracking-[0.3em] uppercase mb-4">{t('footer.newsletter')}</span>
               <h3 className="font-display text-2xl text-white mb-4">
-                Subscribe to our newsletter
+                {t('footer.newsletter')}
               </h3>
               <p className="text-white/50 text-sm mb-6">
-                Get the latest listings and market insights delivered to your inbox.
+                {t('footer.newsletter_description')}
               </p>
               <form className="flex gap-0">
                 <input
                   type="email"
-                  placeholder="Enter your email"
+                  placeholder={t('footer.enter_email')}
                   className="flex-1 px-4 py-3 bg-white/5 border border-white/10 text-white placeholder:text-white/30 text-sm focus:outline-none focus:border-[#8B1538]/50 transition-colors"
                 />
                 <button
                   type="submit"
                   className="px-6 py-3 bg-[#8B1538] text-white font-medium text-sm hover:bg-[#6B0F2B] transition-colors flex items-center gap-2"
                 >
-                  Subscribe
+                  {t('footer.subscribe')}
                   <ArrowUpRight className="w-4 h-4" />
                 </button>
               </form>
@@ -97,7 +98,7 @@ export function Footer() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
             {/* Quick Links */}
             <div>
-              <h4 className="text-white text-xs tracking-[0.2em] uppercase mb-6">Navigate</h4>
+              <h4 className="text-white text-xs tracking-[0.2em] uppercase mb-6">{t('footer.quick_links')}</h4>
               <ul className="space-y-3">
                 {quickLinks.map((link) => (
                   <li key={link.href}>
@@ -114,7 +115,7 @@ export function Footer() {
 
             {/* Property Types */}
             <div>
-              <h4 className="text-white text-xs tracking-[0.2em] uppercase mb-6">Properties</h4>
+              <h4 className="text-white text-xs tracking-[0.2em] uppercase mb-6">{t('common.properties')}</h4>
               <ul className="space-y-3">
                 {propertyTypes.map((type) => (
                   <li key={type.href}>
@@ -131,18 +132,18 @@ export function Footer() {
 
             {/* Company */}
             <div>
-              <h4 className="text-white text-xs tracking-[0.2em] uppercase mb-6">Company</h4>
+              <h4 className="text-white text-xs tracking-[0.2em] uppercase mb-6">{t('footer.about_us')}</h4>
               <ul className="space-y-3">
-                <li><a href="#" className="text-white/50 text-sm hover:text-[#8B1538] transition-colors">About Us</a></li>
-                <li><a href="#" className="text-white/50 text-sm hover:text-[#8B1538] transition-colors">Our Team</a></li>
-                <li><a href="#" className="text-white/50 text-sm hover:text-[#8B1538] transition-colors">Careers</a></li>
-                <li><a href="#" className="text-white/50 text-sm hover:text-[#8B1538] transition-colors">Press</a></li>
+                <li><a href="#" className="text-white/50 text-sm hover:text-[#8B1538] transition-colors">{t('footer.about_us')}</a></li>
+                <li><a href="/agents" className="text-white/50 text-sm hover:text-[#8B1538] transition-colors">{t('agents.our_agents')}</a></li>
+                <li><a href="/contact" className="text-white/50 text-sm hover:text-[#8B1538] transition-colors">{t('common.contact')}</a></li>
+                <li><a href="/faq" className="text-white/50 text-sm hover:text-[#8B1538] transition-colors">{t('common.faq')}</a></li>
               </ul>
             </div>
 
             {/* Contact */}
             <div>
-              <h4 className="text-white text-xs tracking-[0.2em] uppercase mb-6">Contact</h4>
+              <h4 className="text-white text-xs tracking-[0.2em] uppercase mb-6">{t('common.contact')}</h4>
               <ul className="space-y-4">
                 <li>
                   <a href="#" className="flex items-start gap-3 text-white/50 hover:text-[#8B1538] transition-colors group">
@@ -170,7 +171,7 @@ export function Footer() {
         {/* Bottom Section - Copyright */}
         <div className="py-6 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-white/30 text-sm">
-            &copy; {currentYear} {config.companyName}. All rights reserved.
+            &copy; {currentYear} {config.companyName}. {t('footer.all_rights_reserved')}
           </p>
           <div className="flex items-center gap-6 text-sm">
             {config.legalPages.privacyPolicy.enabled && (

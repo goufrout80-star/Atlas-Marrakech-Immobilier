@@ -7,6 +7,9 @@ import {
   ArrowRight, Calendar, Bed, Bath
 } from 'lucide-react';
 import Link from 'next/link';
+import { Navbar } from '@/components/layout/Navbar';
+import { Footer } from '@/components/layout/Footer';
+import { useI18n } from '@/context/I18nContext';
 
 export default function ValuationPage() {
   const [step, setStep] = useState(1);

@@ -4,8 +4,12 @@ import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { Calculator, Home, Percent, Calendar, DollarSign, Info, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import { Navbar } from '@/components/layout/Navbar';
+import { Footer } from '@/components/layout/Footer';
+import { useI18n } from '@/context/I18nContext';
 
 export default function CalculatorPage() {
+  const { t } = useI18n();
   const [propertyPrice, setPropertyPrice] = useState(2000000);
   const [downPayment, setDownPayment] = useState(20);
   const [loanTerm, setLoanTerm] = useState(25);
@@ -54,7 +58,7 @@ export default function CalculatorPage() {
             animate={{ opacity: 1, y: 0 }}
             className="text-[#8B1538] text-xs tracking-[0.3em] uppercase mb-4 block"
           >
-            Financial Tools
+            {t('common.calculator')}
           </motion.span>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -62,7 +66,7 @@ export default function CalculatorPage() {
             transition={{ delay: 0.1 }}
             className="font-display text-4xl md:text-5xl lg:text-6xl text-white mb-6"
           >
-            Mortgage Calculator
+            {t('calculator.mortgage_calculator')}
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -70,7 +74,7 @@ export default function CalculatorPage() {
             transition={{ delay: 0.2 }}
             className="text-white/60 max-w-2xl mx-auto text-lg"
           >
-            Estimate your monthly payments and plan your budget with our easy-to-use calculator.
+            {t('hero.subtitle')}
           </motion.p>
         </div>
       </section>
@@ -83,13 +87,13 @@ export default function CalculatorPage() {
             <div className="bg-white border border-[#EDE9E3] p-6 lg:p-8">
               <h2 className="font-display text-2xl text-[#1A1A1A] mb-6 flex items-center gap-3">
                 <Calculator className="w-6 h-6 text-[#8B1538]" />
-                Loan Details
+                {t('calculator.loan_term')}
               </h2>
 
               {/* Currency Toggle */}
               <div className="mb-6">
                 <label className="block text-xs tracking-wide uppercase text-[#7D8471] mb-2">
-                  Currency
+                  {t('common.calculator')}
                 </label>
                 <div className="flex gap-2">
                   {['MAD', 'EUR', 'USD'].map((c) => (
@@ -113,7 +117,7 @@ export default function CalculatorPage() {
                 <div className="flex justify-between items-center mb-2">
                   <label className="text-xs tracking-wide uppercase text-[#7D8471] flex items-center gap-2">
                     <Home className="w-4 h-4" />
-                    Property Price
+                    {t('calculator.property_price')}
                   </label>
                   <span className="font-display text-lg text-[#1A1A1A]">
                     {formatCurrency(propertyPrice)}
@@ -139,7 +143,7 @@ export default function CalculatorPage() {
                 <div className="flex justify-between items-center mb-2">
                   <label className="text-xs tracking-wide uppercase text-[#7D8471] flex items-center gap-2">
                     <Percent className="w-4 h-4" />
-                    Down Payment
+                    {t('calculator.down_payment')}
                   </label>
                   <span className="font-display text-lg text-[#1A1A1A]">
                     {downPayment}% ({formatCurrency(calculations.downPaymentAmount)})
@@ -165,10 +169,10 @@ export default function CalculatorPage() {
                 <div className="flex justify-between items-center mb-2">
                   <label className="text-xs tracking-wide uppercase text-[#7D8471] flex items-center gap-2">
                     <Calendar className="w-4 h-4" />
-                    Loan Term
+                    {t('calculator.loan_term')}
                   </label>
                   <span className="font-display text-lg text-[#1A1A1A]">
-                    {loanTerm} years
+                    {loanTerm} {t('calculator.years')}
                   </span>
                 </div>
                 <input
@@ -181,8 +185,8 @@ export default function CalculatorPage() {
                   className="w-full h-2 bg-[#EDE9E3] appearance-none cursor-pointer accent-[#8B1538]"
                 />
                 <div className="flex justify-between text-xs text-[#7D8471] mt-1">
-                  <span>5 years</span>
-                  <span>30 years</span>
+                  <span>5 {t('calculator.years')}</span>
+                  <span>30 {t('calculator.years')}</span>
                 </div>
               </div>
 
@@ -191,7 +195,7 @@ export default function CalculatorPage() {
                 <div className="flex justify-between items-center mb-2">
                   <label className="text-xs tracking-wide uppercase text-[#7D8471] flex items-center gap-2">
                     <Percent className="w-4 h-4" />
-                    Interest Rate
+                    {t('calculator.interest_rate')}
                   </label>
                   <span className="font-display text-lg text-[#1A1A1A]">
                     {interestRate}%

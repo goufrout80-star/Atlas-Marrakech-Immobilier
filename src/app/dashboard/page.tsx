@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { Navbar } from '@/components/layout/Navbar';
+import { useI18n } from '@/context/I18nContext';
 import { Property } from '@/types';
 
 const MOCK_FAVORITES: Property[] = [

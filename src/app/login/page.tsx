@@ -7,6 +7,7 @@ import { motion } from 'framer-motion';
 import { Eye, EyeOff, AlertCircle, ArrowRight, ArrowLeft } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { Navbar } from '@/components/layout/Navbar';
+import { useI18n } from '@/context/I18nContext';
 
 export default function LoginPage() {
   const [username, setUsername] = useState('');
@@ -17,6 +18,7 @@ export default function LoginPage() {
   
   const { login, isAuthenticated, user } = useAuth();
   const router = useRouter();
+  const { t } = useI18n();
 
   useEffect(() => {
     if (isAuthenticated && user) {

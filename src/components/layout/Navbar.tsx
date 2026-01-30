@@ -27,32 +27,6 @@ interface NavDropdown {
   items: DropdownItem[];
 }
 
-const buyItems: DropdownItem[] = [
-  { icon: Home, label: 'Browse Homes', description: 'Explore all properties for sale', href: '/properties?type=BUY' },
-  { icon: MapPin, label: 'By Location', description: 'Search by city or neighborhood', href: '/search?type=BUY' },
-  { icon: Building2, label: 'New Developments', description: 'Latest luxury developments', href: '/properties?type=BUY&new=true' },
-  { icon: Calculator, label: 'Mortgage Calculator', description: 'Estimate your payments', href: '/calculator' },
-];
-
-const rentItems: DropdownItem[] = [
-  { icon: Key, label: 'Browse Rentals', description: 'Explore all rentals', href: '/properties?type=RENT' },
-  { icon: MapPin, label: 'By Location', description: 'Search rentals by area', href: '/search?type=RENT' },
-  { icon: BadgeCheck, label: 'Verified Listings', description: 'Pre-verified properties', href: '/properties?type=RENT&verified=true' },
-  { icon: FileText, label: 'Rental Guide', description: 'Tips for renters', href: '/guide/renting' },
-];
-
-const sellItems: DropdownItem[] = [
-  { icon: TrendingUp, label: 'Sell Your Home', description: 'List with top agents', href: '/sell' },
-  { icon: Calculator, label: 'Home Valuation', description: 'Get your home\'s value', href: '/valuation' },
-  { icon: Users, label: 'Find an Agent', description: 'Connect with experts', href: '/agents' },
-  { icon: DollarSign, label: 'Selling Guide', description: 'Tips to maximize value', href: '/guide/selling' },
-];
-
-const helpItems: DropdownItem[] = [
-  { icon: Phone, label: 'Contact Us', description: 'Get in touch with our team', href: '/contact' },
-  { icon: HelpCircle, label: 'FAQ', description: 'Common questions answered', href: '/faq' },
-  { icon: BookOpen, label: 'Resources', description: 'Guides and articles', href: '/resources' },
-];
 
 function NavDropdownMenu({ label, items, isActive }: { label: string; items: DropdownItem[]; isActive?: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -124,6 +98,33 @@ export function Navbar() {
   const { t } = useI18n();
   const pathname = usePathname();
 
+  const buyItems: DropdownItem[] = [
+    { icon: Home, label: t('common.browse_homes'), description: t('hero.subtitle'), href: '/properties?type=BUY' },
+    { icon: MapPin, label: t('common.by_location'), description: t('search.location'), href: '/search?type=BUY' },
+    { icon: Building2, label: t('common.new_developments'), description: t('hero.subtitle'), href: '/properties?type=BUY&new=true' },
+    { icon: Calculator, label: t('common.mortgage_calculator'), description: t('calculator.calculate'), href: '/calculator' },
+  ];
+
+  const rentItems: DropdownItem[] = [
+    { icon: Key, label: t('common.browse_rentals'), description: t('hero.subtitle'), href: '/properties?type=RENT' },
+    { icon: MapPin, label: t('common.by_location'), description: t('search.location'), href: '/search?type=RENT' },
+    { icon: BadgeCheck, label: t('common.verified_listings'), description: t('hero.subtitle'), href: '/properties?type=RENT&verified=true' },
+    { icon: FileText, label: t('common.rental_guide'), description: t('guide.tips_advice'), href: '/guide/renting' },
+  ];
+
+  const sellItems: DropdownItem[] = [
+    { icon: TrendingUp, label: t('common.sell_your_home'), description: t('hero.subtitle'), href: '/sell' },
+    { icon: Calculator, label: t('common.home_valuation'), description: t('valuation.valuation_description'), href: '/valuation' },
+    { icon: Users, label: t('common.find_an_agent'), description: t('agents.contact_agent'), href: '/agents' },
+    { icon: DollarSign, label: t('common.selling_guide'), description: t('guide.tips_advice'), href: '/guide/selling' },
+  ];
+
+  const helpItems: DropdownItem[] = [
+    { icon: Phone, label: t('common.contact'), description: t('contact.get_in_touch'), href: '/contact' },
+    { icon: HelpCircle, label: t('common.faq'), description: t('faq.frequently_asked_questions'), href: '/faq' },
+    { icon: BookOpen, label: t('common.resources'), description: t('guide.tips_advice'), href: '/resources' },
+  ];
+
   const getDashboardLink = () => {
     if (!user) return '/login';
     switch (user.role) {
@@ -185,7 +186,7 @@ export function Navbar() {
                   )}
                 >
                   <LayoutDashboard className="w-4 h-4" />
-                  <span>Dashboard</span>
+                  <span>{t('common.dashboard')}</span>
                 </Link>
                 <div className="flex items-center space-x-2 px-3 py-1.5 bg-[#F5F3EF] border border-[#E8E4DC]">
                   <div className="w-7 h-7 bg-[#8B1538] flex items-center justify-center">
@@ -210,12 +211,12 @@ export function Navbar() {
               <>
                 <Link href="/login">
                   <Button variant="ghost" size="sm" className="text-[#3D3936] hover:text-[#8B1538]">
-                    Sign In
+                    {t('common.sign_in')}
                   </Button>
                 </Link>
                 <Link href="/login">
                   <button className="px-5 py-2.5 bg-[#8B1538] text-white text-sm font-medium hover:bg-[#6B0F2B] transition-colors">
-                    Get Started
+                    {t('common.get_started')}
                   </button>
                 </Link>
               </>
@@ -246,10 +247,10 @@ export function Navbar() {
             <div className="px-4 py-4 space-y-1">
               {/* Mobile Dropdowns */}
               {[
-                { label: 'Buy', items: buyItems, key: 'buy' },
-                { label: 'Rent', items: rentItems, key: 'rent' },
-                { label: 'Sell', items: sellItems, key: 'sell' },
-                { label: 'Help', items: helpItems, key: 'help' },
+                { label: t('common.buy'), items: buyItems, key: 'buy' },
+                { label: t('common.rent'), items: rentItems, key: 'rent' },
+                { label: t('common.sell'), items: sellItems, key: 'sell' },
+                { label: t('common.help'), items: helpItems, key: 'help' },
               ].map((dropdown) => (
                 <div key={dropdown.key}>
                   <button
@@ -298,7 +299,7 @@ export function Navbar() {
                 )}
               >
                 <Building2 className="w-5 h-5" />
-                <span>All Properties</span>
+                <span>{t('common.all_properties')}</span>
               </Link>
               
               {isAuthenticated ? (
@@ -309,7 +310,7 @@ export function Navbar() {
                     className="flex items-center space-x-3 px-4 py-3 text-sm font-medium text-[#3D3936] hover:bg-[#F5F3EF]"
                   >
                     <LayoutDashboard className="w-5 h-5" />
-                    <span>Dashboard</span>
+                    <span>{t('common.dashboard')}</span>
                   </Link>
                   <div className="pt-2 border-t border-[#E8E4DC]">
                     <div className="flex items-center justify-between px-4 py-3">
@@ -340,12 +341,12 @@ export function Navbar() {
                 <div className="pt-2 border-t border-[#E8E4DC] space-y-2">
                   <Link href="/login" onClick={() => setIsOpen(false)}>
                     <button className="w-full px-4 py-3 border border-[#E8E4DC] text-[#1A1818] font-medium hover:bg-[#F5F3EF] transition-colors">
-                      Sign In
+                      {t('common.sign_in')}
                     </button>
                   </Link>
                   <Link href="/login" onClick={() => setIsOpen(false)}>
                     <button className="w-full px-4 py-3 bg-[#8B1538] text-white font-medium hover:bg-[#6B0F2B] transition-colors">
-                      Get Started
+                      {t('common.get_started')}
                     </button>
                   </Link>
                 </div>

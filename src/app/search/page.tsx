@@ -6,9 +6,11 @@ import { Search, MapPin, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { useI18n } from '@/context/I18nContext';
 
 export default function SearchPage() {
   const router = useRouter();
+  const { t } = useI18n();
   const [formData, setFormData] = React.useState({
     location: '',
     listingType: '',
@@ -35,10 +37,10 @@ export default function SearchPage() {
   };
 
   const quickSearches = [
-    { label: 'Houses for Sale', params: 'listingType=BUY&propertyType=HOUSE' },
-    { label: 'Apartments for Rent', params: 'listingType=RENT&propertyType=APARTMENT' },
-    { label: 'Luxury Villas', params: 'propertyType=VILLA' },
-    { label: 'Commercial Spaces', params: 'propertyType=COMMERCIAL' },
+    { label: t('property.house'), params: 'listingType=BUY&propertyType=HOUSE' },
+    { label: t('property.apartment'), params: 'listingType=RENT&propertyType=APARTMENT' },
+    { label: t('property.villa'), params: 'propertyType=VILLA' },
+    { label: t('property.commercial'), params: 'propertyType=COMMERCIAL' },
   ];
 
   return (
@@ -53,12 +55,12 @@ export default function SearchPage() {
             transition={{ duration: 0.5 }}
             className="text-center mb-12"
           >
-            <span className="text-[#7D8471] text-xs tracking-[0.3em] uppercase mb-4 block">Search</span>
+            <span className="text-[#7D8471] text-xs tracking-[0.3em] uppercase mb-4 block">{t('common.search')}</span>
             <h1 className="font-display text-4xl md:text-5xl text-[#1A1A1A] mb-4">
-              Find Your Property
+              {t('hero.title')}
             </h1>
             <p className="text-lg text-[#4A4A4A] max-w-md mx-auto">
-              Search through our curated listings to find your perfect home
+              {t('hero.subtitle')}
             </p>
           </motion.div>
 
@@ -71,13 +73,13 @@ export default function SearchPage() {
               {/* Location */}
               <div className="mb-8">
                 <label className="block text-sm font-medium text-[#4A4A4A] mb-3">
-                  Location
+                  {t('search.location')}
                 </label>
                 <div className="relative">
                   <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#7D8471]" />
                   <input
                     type="text"
-                    placeholder="Enter city or neighborhood"
+                    placeholder={t('hero.search_placeholder')}
                     value={formData.location}
                     onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                     className="w-full pl-12 pr-4 py-4 bg-[#F8F6F3] border border-[#EDE9E3] text-[#1A1A1A] placeholder:text-[#999] focus:outline-none focus:border-[#1A1A1A] transition-colors"
@@ -89,33 +91,33 @@ export default function SearchPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
                 <div>
                   <label className="block text-sm font-medium text-[#4A4A4A] mb-3">
-                    Listing Type
+                    {t('property.listing_type')}
                   </label>
                   <select
                     value={formData.listingType}
                     onChange={(e) => setFormData({ ...formData, listingType: e.target.value })}
                     className="w-full px-4 py-4 bg-[#F8F6F3] border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#1A1A1A] transition-colors"
                   >
-                    <option value="">Any</option>
-                    <option value="BUY">Buy</option>
-                    <option value="RENT">Rent</option>
+                    <option value="">{t('search.any')}</option>
+                    <option value="BUY">{t('common.buy')}</option>
+                    <option value="RENT">{t('common.rent')}</option>
                   </select>
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-[#4A4A4A] mb-3">
-                    Property Type
+                    {t('search.property_type')}
                   </label>
                   <select
                     value={formData.propertyType}
                     onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
                     className="w-full px-4 py-4 bg-[#F8F6F3] border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#1A1A1A] transition-colors"
                   >
-                    <option value="">Any</option>
-                    <option value="HOUSE">House</option>
-                    <option value="APARTMENT">Apartment</option>
-                    <option value="VILLA">Villa</option>
-                    <option value="COMMERCIAL">Commercial</option>
-                    <option value="LAND">Land</option>
+                    <option value="">{t('search.any')}</option>
+                    <option value="HOUSE">{t('property.house')}</option>
+                    <option value="APARTMENT">{t('property.apartment')}</option>
+                    <option value="VILLA">{t('property.villa')}</option>
+                    <option value="COMMERCIAL">{t('property.commercial')}</option>
+                    <option value="LAND">{t('property.land')}</option>
                   </select>
                 </div>
               </div>
@@ -124,11 +126,11 @@ export default function SearchPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
                 <div>
                   <label className="block text-sm font-medium text-[#4A4A4A] mb-3">
-                    Min Price
+                    {t('search.min')}
                   </label>
                   <input
                     type="number"
-                    placeholder="No minimum"
+                    placeholder={t('search.min')}
                     value={formData.minPrice}
                     onChange={(e) => setFormData({ ...formData, minPrice: e.target.value })}
                     className="w-full px-4 py-4 bg-[#F8F6F3] border border-[#EDE9E3] text-[#1A1A1A] placeholder:text-[#999] focus:outline-none focus:border-[#1A1A1A] transition-colors"
@@ -136,11 +138,11 @@ export default function SearchPage() {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-[#4A4A4A] mb-3">
-                    Max Price
+                    {t('search.max')}
                   </label>
                   <input
                     type="number"
-                    placeholder="No maximum"
+                    placeholder={t('search.max')}
                     value={formData.maxPrice}
                     onChange={(e) => setFormData({ ...formData, maxPrice: e.target.value })}
                     className="w-full px-4 py-4 bg-[#F8F6F3] border border-[#EDE9E3] text-[#1A1A1A] placeholder:text-[#999] focus:outline-none focus:border-[#1A1A1A] transition-colors"
@@ -152,14 +154,14 @@ export default function SearchPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
                 <div>
                   <label className="block text-sm font-medium text-[#4A4A4A] mb-3">
-                    Bedrooms
+                    {t('search.bedrooms')}
                   </label>
                   <select
                     value={formData.bedrooms}
                     onChange={(e) => setFormData({ ...formData, bedrooms: e.target.value })}
                     className="w-full px-4 py-4 bg-[#F8F6F3] border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#1A1A1A] transition-colors"
                   >
-                    <option value="">Any</option>
+                    <option value="">{t('search.any')}</option>
                     <option value="1">1+</option>
                     <option value="2">2+</option>
                     <option value="3">3+</option>
@@ -169,14 +171,14 @@ export default function SearchPage() {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-[#4A4A4A] mb-3">
-                    Bathrooms
+                    {t('search.bathrooms')}
                   </label>
                   <select
                     value={formData.bathrooms}
                     onChange={(e) => setFormData({ ...formData, bathrooms: e.target.value })}
                     className="w-full px-4 py-4 bg-[#F8F6F3] border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#1A1A1A] transition-colors"
                   >
-                    <option value="">Any</option>
+                    <option value="">{t('search.any')}</option>
                     <option value="1">1+</option>
                     <option value="2">2+</option>
                     <option value="3">3+</option>
@@ -190,7 +192,7 @@ export default function SearchPage() {
                 className="w-full py-4 bg-[#1A1A1A] text-white font-medium flex items-center justify-center gap-2 hover:bg-[#2D2D2D] transition-colors group"
               >
                 <Search className="w-5 h-5" />
-                Search Properties
+                {t('hero.search_button')}
                 <ArrowRight className="w-4 h-4 opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all" />
               </button>
             </form>
@@ -204,7 +206,7 @@ export default function SearchPage() {
             className="mt-12"
           >
             <h2 className="text-sm font-medium text-[#7D8471] mb-4 text-center uppercase tracking-wide">
-              Popular Searches
+              {t('common.search')}
             </h2>
             <div className="flex flex-wrap justify-center gap-3">
               {quickSearches.map((search) => (
