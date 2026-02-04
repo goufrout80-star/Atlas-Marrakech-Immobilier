@@ -114,12 +114,12 @@ const FEATURED_PROPERTIES: Property[] = [
   }
 ];
 
-const PROPERTY_TYPES = [
-  { icon: Home, label: 'Houses', count: 245, type: 'HOUSE' },
-  { icon: Building2, label: 'Apartments', count: 189, type: 'APARTMENT' },
-  { icon: Castle, label: 'Villas', count: 67, type: 'VILLA' },
-  { icon: Landmark, label: 'Commercial', count: 34, type: 'COMMERCIAL' },
-  { icon: TreePine, label: 'Land', count: 23, type: 'LAND' },
+const PROPERTY_TYPES_DATA = [
+  { icon: Home, labelKey: 'houses', count: 245, type: 'HOUSE' },
+  { icon: Building2, labelKey: 'apartments', count: 189, type: 'APARTMENT' },
+  { icon: Castle, labelKey: 'villas', count: 67, type: 'VILLA' },
+  { icon: Landmark, labelKey: 'commercial', count: 34, type: 'COMMERCIAL' },
+  { icon: TreePine, labelKey: 'land', count: 23, type: 'LAND' },
 ];
 
 // Animated Counter
@@ -503,7 +503,7 @@ export default function HomePage() {
           </motion.div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-            {PROPERTY_TYPES.map((type, index) => (
+            {PROPERTY_TYPES_DATA.map((type, index) => (
               <motion.div
                 key={type.type}
                 initial={{ opacity: 0, y: 30 }}
@@ -518,8 +518,8 @@ export default function HomePage() {
                   <div className="w-14 h-14 mx-auto mb-4 bg-[#F8F6F3] rounded-xl flex items-center justify-center group-hover:bg-[#2D2D2D] transition-colors duration-300">
                     <type.icon className="w-7 h-7 text-[#2D2D2D] group-hover:text-white transition-colors duration-300" />
                   </div>
-                  <h3 className="font-medium text-[#1A1A1A] mb-1">{type.label}</h3>
-                  <p className="text-sm text-[#7D8471]">{type.count} listings</p>
+                  <h3 className="font-medium text-[#1A1A1A] mb-1">{t(`common.${type.labelKey}`)}</h3>
+                  <p className="text-sm text-[#7D8471]">{type.count} {t('common.listings')}</p>
                 </Link>
               </motion.div>
             ))}
