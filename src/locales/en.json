@@ -141,17 +141,6 @@
     "total_interest": "Total Interest",
     "calculate": "Calculate"
   },
-  "valuation": {
-    "home_valuation": "Home Valuation",
-    "get_free_valuation": "Get Free Home Valuation",
-    "property_address": "Property Address",
-    "property_type": "Property Type",
-    "property_size": "Property Size",
-    "number_of_rooms": "Number of Rooms",
-    "year_built": "Year Built",
-    "request_valuation": "Request Valuation",
-    "valuation_description": "Get an accurate estimate of your property's market value"
-  },
   "agents": {
     "our_agents": "Our Agents",
     "our_team": "Our Team",
@@ -219,17 +208,6 @@
     "properties_count": "Properties",
     "expert_agents": "Expert Agents",
     "happy_clients": "Happy Clients"
-  },
-  "footer": {
-    "about_us": "About Us",
-    "company_description": "Leading real estate agency in Morocco, specializing in luxury properties and exceptional service.",
-    "quick_links": "Quick Links",
-    "follow_us": "Follow Us",
-    "newsletter": "Newsletter",
-    "newsletter_description": "Subscribe to get the latest property listings and market insights.",
-    "subscribe": "Subscribe",
-    "enter_email": "Enter your email",
-    "all_rights_reserved": "All rights reserved"
   },
   "faq": {
     "frequently_asked_questions": "Frequently Asked Questions",
@@ -412,5 +390,17 @@
     "add_property": "Add Property",
     "edit_property": "Edit Property",
     "delete_property": "Delete Property"
+  },
+  "footer": {
+    "company_description": "Morocco's premier luxury real estate agency. We connect discerning buyers with exceptional properties.",
+    "newsletter": "Stay Updated",
+    "stay_updated": "Stay Connected",
+    "newsletter_description": "Subscribe to receive exclusive property listings and market insights.",
+    "enter_email": "Enter your email",
+    "subscribe": "Subscribe",
+    "quick_links": "Quick Links",
+    "company": "Company",
+    "about_us": "About Us",
+    "all_rights_reserved": "All rights reserved."
   }
 }

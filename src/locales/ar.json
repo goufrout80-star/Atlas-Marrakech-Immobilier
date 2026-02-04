@@ -141,17 +141,6 @@
     "total_interest": "إجمالي الفوائد",
     "calculate": "احسب"
   },
-  "valuation": {
-    "home_valuation": "تقييم المنزل",
-    "get_free_valuation": "احصل على تقييم مجاني",
-    "property_address": "عنوان العقار",
-    "property_type": "نوع العقار",
-    "property_size": "حجم العقار",
-    "number_of_rooms": "عدد الغرف",
-    "year_built": "سنة البناء",
-    "request_valuation": "طلب تقييم",
-    "valuation_description": "احصل على تقدير دقيق للقيمة السوقية لعقارك"
-  },
   "agents": {
     "our_agents": "وكلاؤنا",
     "our_team": "فريقنا",
@@ -412,5 +401,17 @@
     "add_property": "إضافة عقار",
     "edit_property": "تعديل العقار",
     "delete_property": "حذف العقار"
+  },
+  "footer": {
+    "company_description": "وكالة العقارات الفاخرة الرائدة في المغرب. نربط المشترين المميزين بعقارات استثنائية.",
+    "newsletter": "ابق على اطلاع",
+    "stay_updated": "ابق على تواصل",
+    "newsletter_description": "اشترك لتلقي عروض حصرية ورؤى السوق.",
+    "enter_email": "أدخل بريدك الإلكتروني",
+    "subscribe": "اشترك",
+    "quick_links": "روابط سريعة",
+    "company": "الشركة",
+    "about_us": "من نحن",
+    "all_rights_reserved": "جميع الحقوق محفوظة."
   }
 }

@@ -141,17 +141,6 @@
     "total_interest": "Intérêts totaux",
     "calculate": "Calculer"
   },
-  "valuation": {
-    "home_valuation": "Évaluation immobilière",
-    "get_free_valuation": "Obtenez une évaluation gratuite",
-    "property_address": "Adresse de la propriété",
-    "property_type": "Type de propriété",
-    "property_size": "Taille de la propriété",
-    "number_of_rooms": "Nombre de pièces",
-    "year_built": "Année de construction",
-    "request_valuation": "Demander une évaluation",
-    "valuation_description": "Obtenez une estimation précise de la valeur marchande de votre propriété"
-  },
   "agents": {
     "our_agents": "Nos Agents",
     "our_team": "Notre Équipe",
@@ -412,5 +401,17 @@
     "add_property": "Ajouter une propriété",
     "edit_property": "Modifier la propriété",
     "delete_property": "Supprimer la propriété"
+  },
+  "footer": {
+    "company_description": "L'agence immobilière de luxe de premier plan au Maroc. Nous connectons les acheteurs exigeants avec des propriétés exceptionnelles.",
+    "newsletter": "Restez informé",
+    "stay_updated": "Restez connecté",
+    "newsletter_description": "Abonnez-vous pour recevoir des annonces exclusives et des analyses de marché.",
+    "enter_email": "Entrez votre email",
+    "subscribe": "S'abonner",
+    "quick_links": "Liens rapides",
+    "company": "Entreprise",
+    "about_us": "À propos",
+    "all_rights_reserved": "Tous droits réservés."
   }
 }
