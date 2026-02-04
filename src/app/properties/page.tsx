@@ -450,7 +450,7 @@ function PropertiesContent() {
           {/* Results Header */}
           <div className="flex items-center justify-between mb-8">
             <p className="text-[#4A4A4A]">
-              Showing <span className="font-medium text-[#1A1A1A]">{sortedProperties.length}</span> properties
+              {t('common.showing')} <span className="font-medium text-[#1A1A1A]">{sortedProperties.length}</span> {t('common.properties')}
             </p>
             <div className="flex items-center gap-4">
               <select
@@ -458,9 +458,9 @@ function PropertiesContent() {
                 onChange={(e) => setSortBy(e.target.value)}
                 className="px-4 py-2 bg-white border border-[#EDE9E3] text-[#1A1A1A] text-sm focus:outline-none focus:border-[#1A1A1A]"
               >
-                <option value="newest">Newest First</option>
-                <option value="price-low">Price: Low to High</option>
-                <option value="price-high">Price: High to Low</option>
+                <option value="newest">{t('common.newest_first')}</option>
+                <option value="price-low">{t('search.price_low_high')}</option>
+                <option value="price-high">{t('search.price_high_low')}</option>
               </select>
               <div className="hidden md:flex items-center gap-1 bg-[#F8F6F3] p-1">
                 <button
@@ -494,13 +494,13 @@ function PropertiesContent() {
           ) : (
             <div className="text-center py-20 bg-white border border-[#EDE9E3]">
               <Search className="w-12 h-12 text-[#C9A962] mx-auto mb-4" />
-              <h3 className="font-display text-xl text-[#1A1A1A] mb-2">No properties found</h3>
-              <p className="text-[#4A4A4A] mb-6">Try adjusting your search or filters</p>
+              <h3 className="font-display text-xl text-[#1A1A1A] mb-2">{t('search.no_results')}</h3>
+              <p className="text-[#4A4A4A] mb-6">{t('resources.no_resources_desc')}</p>
               <button 
                 onClick={clearFilters}
                 className="px-6 py-3 bg-[#1A1A1A] text-white font-medium hover:bg-[#2D2D2D] transition-colors"
               >
-                Clear Filters
+                {t('search.clear_filters')}
               </button>
             </div>
           )}

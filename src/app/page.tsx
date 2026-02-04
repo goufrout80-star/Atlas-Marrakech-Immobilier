@@ -590,17 +590,17 @@ export default function HomePage() {
           >
             <div>
               <span className="text-[#7D8471] text-xs tracking-[0.3em] uppercase mb-4 block">
-                Why Palais Rouge
+                {t('common.why_us')}
               </span>
               <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-[#1A1A1A] leading-[1.1]">
-                Built on trust,
+                {t('common.built_on_trust')}
                 <br />
-                <span className="italic text-[#7D8471]">driven by expertise</span>
+                <span className="italic text-[#7D8471]">{t('common.driven_by_expertise')}</span>
               </h2>
             </div>
             <div className="flex items-end">
               <p className="text-[#4A4A4A] text-lg leading-relaxed max-w-md">
-                We combine decades of market knowledge with a personalized approach, ensuring every client finds not just a property, but a place to call home.
+                {t('common.why_us_desc')}
               </p>
             </div>
           </motion.div>
@@ -610,18 +610,18 @@ export default function HomePage() {
             {[
               {
                 num: '01',
-                title: 'Curated Selection',
-                description: 'Every property is personally vetted to meet our exacting standards for quality, location, and lasting value.'
+                title: t('common.curated_selection'),
+                description: t('common.curated_selection_desc')
               },
               {
                 num: '02',
-                title: 'Expert Guidance',
-                description: 'Our seasoned advisors bring decades of local market expertise to navigate every transaction with confidence.'
+                title: t('common.expert_guidance'),
+                description: t('common.expert_guidance_desc')
               },
               {
                 num: '03',
-                title: 'Trusted Process',
-                description: 'Transparent pricing, secure transactions, and dedicated support at every step of your property journey.'
+                title: t('common.trusted_process'),
+                description: t('common.trusted_process_desc')
               }
             ].map((feature, index) => (
               <motion.div
@@ -663,15 +663,15 @@ export default function HomePage() {
               transition={{ duration: 0.8 }}
             >
               <span className="text-[#C9A962] text-xs tracking-[0.3em] uppercase mb-6 block">
-                Start Your Journey
+                {t('common.start_journey')}
               </span>
               <h2 className="font-display text-4xl md:text-5xl lg:text-[3.5rem] text-white leading-[1.1] mb-6">
-                Ready to find your
+                {t('common.ready_to_find')}
                 <br />
-                <span className="italic text-white/70">perfect place?</span>
+                <span className="italic text-white/70">{t('common.perfect_place')}</span>
               </h2>
               <p className="text-white/50 text-lg leading-relaxed max-w-md mb-10">
-                Let our expert team guide you to discover properties that match your lifestyle and aspirations.
+                {t('common.cta_description')}
               </p>
               
               {/* Buttons */}
