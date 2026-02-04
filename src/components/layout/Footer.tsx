@@ -27,7 +27,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-[#1A1818]">
+    <footer className="bg-[#C9A227]">
       {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Section - Brand & Newsletter */}
@@ -37,11 +37,11 @@ export function Footer() {
             <div>
               <Link href="/" className="inline-block mb-6">
                 <div className="flex items-center space-x-3">
-                  <div className="w-10 h-10 bg-[#8B1538] flex items-center justify-center">
-                    <span className="text-white font-display font-bold text-lg">PR</span>
+                  <div className="w-10 h-10 bg-white/10 flex items-center justify-center">
+                    <span className="text-white font-display font-bold text-lg">AM</span>
                   </div>
                   <div className="flex flex-col">
-                    <span className="font-display text-xl text-white leading-tight">Palais Rouge</span>
+                    <span className="font-display text-xl text-white leading-tight">Atlas Marrakech</span>
                     <span className="text-[10px] tracking-[0.2em] text-white/50 uppercase">Immobilier</span>
                   </div>
                 </div>
@@ -57,7 +57,7 @@ export function Footer() {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-white/40 hover:text-[#8B1538] transition-colors text-sm tracking-wide capitalize"
+                      className="text-white/40 hover:text-[#C9A227] transition-colors text-sm tracking-wide capitalize"
                     >
                       {link.platform}
                     </a>
@@ -68,7 +68,7 @@ export function Footer() {
 
             {/* Newsletter */}
             <div className="flex flex-col justify-center">
-              <span className="text-[#8B1538] text-xs tracking-[0.3em] uppercase mb-4">{t('footer.newsletter')}</span>
+              <span className="text-[#C9A227] text-xs tracking-[0.3em] uppercase mb-4">{t('footer.newsletter')}</span>
               <h3 className="font-display text-2xl text-white mb-4">
                 {t('footer.newsletter')}
               </h3>
@@ -79,11 +79,11 @@ export function Footer() {
                 <input
                   type="email"
                   placeholder={t('footer.enter_email')}
-                  className="flex-1 px-4 py-3 bg-white/5 border border-white/10 text-white placeholder:text-white/30 text-sm focus:outline-none focus:border-[#8B1538]/50 transition-colors"
+                  className="flex-1 px-4 py-3 bg-white/5 border border-white/10 text-white placeholder:text-white/30 text-sm focus:outline-none focus:border-[#C9A227]/50 transition-colors"
                 />
                 <button
                   type="submit"
-                  className="px-6 py-3 bg-[#8B1538] text-white font-medium text-sm hover:bg-[#6B0F2B] transition-colors flex items-center gap-2"
+                  className="px-6 py-3 bg-[#C9A227] text-white font-medium text-sm hover:bg-[#A6851E] transition-colors flex items-center gap-2"
                 >
                   {t('footer.subscribe')}
                   <ArrowUpRight className="w-4 h-4" />
@@ -104,7 +104,7 @@ export function Footer() {
                   <li key={link.href}>
                     <Link 
                       href={link.href} 
-                      className="text-white/50 text-sm hover:text-[#8B1538] transition-colors"
+                      className="text-white/50 text-sm hover:text-[#C9A227] transition-colors"
                     >
                       {link.label}
                     </Link>
@@ -121,7 +121,7 @@ export function Footer() {
                   <li key={type.href}>
                     <Link 
                       href={type.href} 
-                      className="text-white/50 text-sm hover:text-[#8B1538] transition-colors"
+                      className="text-white/50 text-sm hover:text-[#C9A227] transition-colors"
                     >
                       {type.label}
                     </Link>
@@ -134,10 +134,10 @@ export function Footer() {
             <div>
               <h4 className="text-white text-xs tracking-[0.2em] uppercase mb-6">{t('footer.about_us')}</h4>
               <ul className="space-y-3">
-                <li><a href="#" className="text-white/50 text-sm hover:text-[#8B1538] transition-colors">{t('footer.about_us')}</a></li>
-                <li><a href="/agents" className="text-white/50 text-sm hover:text-[#8B1538] transition-colors">{t('agents.our_agents')}</a></li>
-                <li><a href="/contact" className="text-white/50 text-sm hover:text-[#8B1538] transition-colors">{t('common.contact')}</a></li>
-                <li><a href="/faq" className="text-white/50 text-sm hover:text-[#8B1538] transition-colors">{t('common.faq')}</a></li>
+                <li><a href="#" className="text-white/50 text-sm hover:text-[#C9A227] transition-colors">{t('footer.about_us')}</a></li>
+                <li><a href="/agents" className="text-white/50 text-sm hover:text-[#C9A227] transition-colors">{t('agents.our_agents')}</a></li>
+                <li><a href="/contact" className="text-white/50 text-sm hover:text-[#C9A227] transition-colors">{t('common.contact')}</a></li>
+                <li><a href="/faq" className="text-white/50 text-sm hover:text-[#C9A227] transition-colors">{t('common.faq')}</a></li>
               </ul>
             </div>
 
@@ -146,20 +146,20 @@ export function Footer() {
               <h4 className="text-white text-xs tracking-[0.2em] uppercase mb-6">{t('common.contact')}</h4>
               <ul className="space-y-4">
                 <li>
-                  <a href="#" className="flex items-start gap-3 text-white/50 hover:text-[#8B1538] transition-colors group">
-                    <MapPin className="w-4 h-4 mt-0.5 text-[#8B1538] group-hover:text-[#8B1538]" />
+                  <a href="#" className="flex items-start gap-3 text-white/50 hover:text-[#C9A227] transition-colors group">
+                    <MapPin className="w-4 h-4 mt-0.5 text-[#C9A227] group-hover:text-[#C9A227]" />
                     <span className="text-sm">{config.contactAddress}</span>
                   </a>
                 </li>
                 <li>
-                  <a href={`tel:${config.contactPhone.replace(/\s/g, '')}`} className="flex items-center gap-3 text-white/50 hover:text-[#8B1538] transition-colors group">
-                    <Phone className="w-4 h-4 text-[#8B1538] group-hover:text-[#8B1538]" />
+                  <a href={`tel:${config.contactPhone.replace(/\s/g, '')}`} className="flex items-center gap-3 text-white/50 hover:text-[#C9A227] transition-colors group">
+                    <Phone className="w-4 h-4 text-[#C9A227] group-hover:text-[#C9A227]" />
                     <span className="text-sm">{config.contactPhone}</span>
                   </a>
                 </li>
                 <li>
-                  <a href={`mailto:${config.contactEmail}`} className="flex items-center gap-3 text-white/50 hover:text-[#8B1538] transition-colors group">
-                    <Mail className="w-4 h-4 text-[#8B1538] group-hover:text-[#8B1538]" />
+                  <a href={`mailto:${config.contactEmail}`} className="flex items-center gap-3 text-white/50 hover:text-[#C9A227] transition-colors group">
+                    <Mail className="w-4 h-4 text-[#C9A227] group-hover:text-[#C9A227]" />
                     <span className="text-sm">{config.contactEmail}</span>
                   </a>
                 </li>

@@ -51,7 +51,7 @@ export function LanguageCurrencySwitcher() {
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      <button className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-[#3D3936] hover:text-[#8B1538] transition-colors">
+      <button className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-[#3D3936] hover:text-[#C9A227] transition-colors">
         <Globe className="w-4 h-4" />
         <span className="hidden sm:inline">{currentLang.flag} {currentLang.code.toUpperCase()}</span>
         <span className="sm:hidden">{currentLang.flag}</span>
@@ -79,14 +79,14 @@ export function LanguageCurrencySwitcher() {
                     onClick={() => handleLanguageChange(lang.code)}
                     className={`w-full flex items-center gap-3 px-3 py-2 text-left text-sm transition-colors ${
                       language === lang.code
-                        ? 'bg-[#8B1538]/10 text-[#8B1538]'
+                        ? 'bg-[#C9A227]/10 text-[#C9A227]'
                         : 'hover:bg-[#FAF9F7] text-[#1A1818]'
                     }`}
                   >
                     <span className="text-lg">{lang.flag}</span>
                     <span>{lang.name}</span>
                     {language === lang.code && (
-                      <div className="ml-auto w-2 h-2 bg-[#8B1538] rounded-full" />
+                      <div className="ml-auto w-2 h-2 bg-[#C9A227] rounded-full" />
                     )}
                   </button>
                 ))}
@@ -106,7 +106,7 @@ export function LanguageCurrencySwitcher() {
                     onClick={() => handleCurrencyChange(curr.code)}
                     className={`w-full flex items-center justify-between px-3 py-2 text-left text-sm transition-colors ${
                       currency === curr.code
-                        ? 'bg-[#8B1538]/10 text-[#8B1538]'
+                        ? 'bg-[#C9A227]/10 text-[#C9A227]'
                         : 'hover:bg-[#FAF9F7] text-[#1A1818]'
                     }`}
                   >
@@ -115,7 +115,7 @@ export function LanguageCurrencySwitcher() {
                       <span>{curr.name}</span>
                     </div>
                     {currency === curr.code && (
-                      <div className="w-2 h-2 bg-[#8B1538] rounded-full" />
+                      <div className="w-2 h-2 bg-[#C9A227] rounded-full" />
                     )}
                   </button>
                 ))}

@@ -155,7 +155,7 @@ export default function AgentsPage() {
           <motion.span
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-[#8B1538] text-xs tracking-[0.3em] uppercase mb-4 block"
+            className="text-[#C9A227] text-xs tracking-[0.3em] uppercase mb-4 block"
           >
             {t('agents.our_team')}
           </motion.span>
@@ -189,7 +189,7 @@ export default function AgentsPage() {
                 placeholder={t('agents.search_placeholder')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 bg-[#F8F6F3] border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#8B1538] transition-colors"
+                className="w-full pl-12 pr-4 py-3 bg-[#F8F6F3] border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#C9A227] transition-colors"
               />
             </div>
             <button
@@ -203,7 +203,7 @@ export default function AgentsPage() {
               <select
                 value={selectedLocation}
                 onChange={(e) => setSelectedLocation(e.target.value)}
-                className="px-4 py-3 bg-[#F8F6F3] border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#8B1538]"
+                className="px-4 py-3 bg-[#F8F6F3] border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#C9A227]"
               >
                 {locations.map(loc => (
                   <option key={loc} value={loc}>{loc}</option>
@@ -212,7 +212,7 @@ export default function AgentsPage() {
               <select
                 value={selectedSpecialty}
                 onChange={(e) => setSelectedSpecialty(e.target.value)}
-                className="px-4 py-3 bg-[#F8F6F3] border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#8B1538]"
+                className="px-4 py-3 bg-[#F8F6F3] border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#C9A227]"
               >
                 {specialties.map(spec => (
                   <option key={spec} value={spec}>{spec}</option>
@@ -234,7 +234,7 @@ export default function AgentsPage() {
               { icon: Award, value: '15+', label: t('agents.years_experience') },
             ].map((stat, idx) => (
               <div key={idx} className="text-center">
-                <stat.icon className="w-8 h-8 text-[#8B1538] mx-auto mb-3" />
+                <stat.icon className="w-8 h-8 text-[#C9A227] mx-auto mb-3" />
                 <p className="font-display text-3xl text-[#1A1A1A]">{stat.value}</p>
                 <p className="text-sm text-[#7D8471]">{stat.label}</p>
               </div>
@@ -253,7 +253,7 @@ export default function AgentsPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.1 }}
-                className="bg-white border border-[#EDE9E3] overflow-hidden group hover:border-[#8B1538] transition-colors"
+                className="bg-white border border-[#EDE9E3] overflow-hidden group hover:border-[#C9A227] transition-colors"
               >
                 {/* Image */}
                 <div className="aspect-[4/3] relative overflow-hidden">
@@ -276,7 +276,7 @@ export default function AgentsPage() {
                     {agent.location}
                   </div>
                   <h3 className="font-display text-xl text-[#1A1A1A] mb-1">{agent.name}</h3>
-                  <p className="text-sm text-[#8B1538] font-medium mb-3">{agent.title}</p>
+                  <p className="text-sm text-[#C9A227] font-medium mb-3">{agent.title}</p>
                   <p className="text-sm text-[#7D8471] mb-4 line-clamp-2">{agent.bio}</p>
 
                   {/* Stats */}
@@ -305,21 +305,21 @@ export default function AgentsPage() {
                   <div className="flex gap-2">
                     <a
                       href={`tel:${agent.phone}`}
-                      className="flex-1 py-3 border border-[#EDE9E3] text-[#1A1A1A] text-sm font-medium flex items-center justify-center gap-2 hover:border-[#8B1538] hover:text-[#8B1538] transition-colors"
+                      className="flex-1 py-3 border border-[#EDE9E3] text-[#1A1A1A] text-sm font-medium flex items-center justify-center gap-2 hover:border-[#C9A227] hover:text-[#C9A227] transition-colors"
                     >
                       <Phone className="w-4 h-4" />
                       {t('agents.call')}
                     </a>
                     <a
                       href={`mailto:${agent.email}`}
-                      className="flex-1 py-3 border border-[#EDE9E3] text-[#1A1A1A] text-sm font-medium flex items-center justify-center gap-2 hover:border-[#8B1538] hover:text-[#8B1538] transition-colors"
+                      className="flex-1 py-3 border border-[#EDE9E3] text-[#1A1A1A] text-sm font-medium flex items-center justify-center gap-2 hover:border-[#C9A227] hover:text-[#C9A227] transition-colors"
                     >
                       <Mail className="w-4 h-4" />
                       {t('agents.email')}
                     </a>
                     <Link
                       href={`/contact?agent=${agent.id}`}
-                      className="flex-1 py-3 bg-[#8B1538] text-white text-sm font-medium flex items-center justify-center gap-2 hover:bg-[#6B0F2B] transition-colors"
+                      className="flex-1 py-3 bg-[#C9A227] text-white text-sm font-medium flex items-center justify-center gap-2 hover:bg-[#A6851E] transition-colors"
                     >
                       <MessageSquare className="w-4 h-4" />
                       {t('agents.contact')}
@@ -340,7 +340,7 @@ export default function AgentsPage() {
                   setSelectedLocation(t('agents.all_locations'));
                   setSelectedSpecialty(t('agents.all_specialties'));
                 }}
-                className="mt-4 text-[#8B1538] font-medium hover:underline"
+                className="mt-4 text-[#C9A227] font-medium hover:underline"
               >
                 {t('agents.clear_filters')}
               </button>
@@ -358,7 +358,7 @@ export default function AgentsPage() {
           </p>
           <Link
             href="/contact?subject=careers"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[#8B1538] text-white font-medium hover:bg-[#6B0F2B] transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-[#C9A227] text-white font-medium hover:bg-[#A6851E] transition-colors"
           >
             {t('agents.apply_now')}
             <ArrowRight className="w-4 h-4" />

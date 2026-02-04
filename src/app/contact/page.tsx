@@ -70,9 +70,9 @@ export default function ContactPage() {
           <motion.div
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="w-20 h-20 bg-[#8B1538]/10 mx-auto mb-6 flex items-center justify-center"
+            className="w-20 h-20 bg-[#C9A227]/10 mx-auto mb-6 flex items-center justify-center"
           >
-            <Send className="w-10 h-10 text-[#8B1538]" />
+            <Send className="w-10 h-10 text-[#C9A227]" />
           </motion.div>
           <h1 className="font-display text-3xl text-[#1A1A1A] mb-4">{t('common.success')}</h1>
           <p className="text-[#7D8471] mb-8">
@@ -80,7 +80,7 @@ export default function ContactPage() {
           </p>
           <a
             href="/"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[#8B1538] text-white font-medium hover:bg-[#6B0F2B] transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-[#C9A227] text-white font-medium hover:bg-[#A6851E] transition-colors"
           >
             {t('common.back')}
             <ArrowRight className="w-4 h-4" />
@@ -102,7 +102,7 @@ export default function ContactPage() {
             <motion.span
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-[#8B1538] text-xs tracking-[0.3em] uppercase mb-4 block"
+              className="text-[#C9A227] text-xs tracking-[0.3em] uppercase mb-4 block"
             >
               {t('contact.get_in_touch')}
             </motion.span>
@@ -135,10 +135,10 @@ export default function ContactPage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: idx * 0.1 }}
-                  className="bg-white border border-[#EDE9E3] p-6 hover:border-[#8B1538] transition-colors group"
+                  className="bg-white border border-[#EDE9E3] p-6 hover:border-[#C9A227] transition-colors group"
                 >
-                  <div className="w-12 h-12 bg-[#F8F6F3] flex items-center justify-center mb-4 group-hover:bg-[#8B1538]/10 transition-colors">
-                    <item.icon className="w-6 h-6 text-[#8B1538]" />
+                  <div className="w-12 h-12 bg-[#F8F6F3] flex items-center justify-center mb-4 group-hover:bg-[#C9A227]/10 transition-colors">
+                    <item.icon className="w-6 h-6 text-[#C9A227]" />
                   </div>
                   <h3 className="font-display text-lg text-[#1A1A1A] mb-2">{item.title}</h3>
                   {item.details.map((detail, i) => (
@@ -175,8 +175,8 @@ export default function ContactPage() {
                           onClick={() => setFormData({ ...formData, inquiryType: type.id })}
                           className={`p-4 flex items-center gap-3 border transition-all ${
                             formData.inquiryType === type.id
-                              ? 'bg-[#8B1538] text-white border-[#8B1538]'
-                              : 'bg-white border-[#EDE9E3] text-[#4A4A4A] hover:border-[#8B1538]'
+                              ? 'bg-[#C9A227] text-white border-[#C9A227]'
+                              : 'bg-white border-[#EDE9E3] text-[#4A4A4A] hover:border-[#C9A227]'
                           }`}
                         >
                           <type.icon className="w-5 h-5" />
@@ -197,7 +197,7 @@ export default function ContactPage() {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         required
-                        className="w-full px-4 py-3 bg-white border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#8B1538] transition-colors"
+                        className="w-full px-4 py-3 bg-white border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#C9A227] transition-colors"
                         placeholder="John Doe"
                       />
                     </div>
@@ -210,7 +210,7 @@ export default function ContactPage() {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         required
-                        className="w-full px-4 py-3 bg-white border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#8B1538] transition-colors"
+                        className="w-full px-4 py-3 bg-white border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#C9A227] transition-colors"
                         placeholder="john@example.com"
                       />
                     </div>
@@ -226,7 +226,7 @@ export default function ContactPage() {
                         type="tel"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full px-4 py-3 bg-white border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#8B1538] transition-colors"
+                        className="w-full px-4 py-3 bg-white border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#C9A227] transition-colors"
                         placeholder="+212 600 000 000"
                       />
                     </div>
@@ -239,7 +239,7 @@ export default function ContactPage() {
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                         required
-                        className="w-full px-4 py-3 bg-white border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#8B1538] transition-colors"
+                        className="w-full px-4 py-3 bg-white border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#C9A227] transition-colors"
                         placeholder="How can we help?"
                       />
                     </div>
@@ -255,7 +255,7 @@ export default function ContactPage() {
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       required
                       rows={5}
-                      className="w-full px-4 py-3 bg-white border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#8B1538] transition-colors resize-none"
+                      className="w-full px-4 py-3 bg-white border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#C9A227] transition-colors resize-none"
                       placeholder="Tell us more about your inquiry..."
                     />
                   </div>
@@ -263,7 +263,7 @@ export default function ContactPage() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-4 bg-[#8B1538] text-white font-medium flex items-center justify-center gap-2 hover:bg-[#6B0F2B] transition-colors disabled:opacity-50"
+                    className="w-full py-4 bg-[#C9A227] text-white font-medium flex items-center justify-center gap-2 hover:bg-[#A6851E] transition-colors disabled:opacity-50"
                   >
                     {isSubmitting ? (
                       <>
@@ -289,7 +289,7 @@ export default function ContactPage() {
                 
                 <div className="bg-[#F8F6F3] border border-[#EDE9E3] h-80 flex items-center justify-center mb-6">
                   <div className="text-center">
-                    <MapPin className="w-12 h-12 text-[#8B1538] mx-auto mb-3" />
+                    <MapPin className="w-12 h-12 text-[#C9A227] mx-auto mb-3" />
                     <p className="text-[#1A1A1A] font-medium">Interactive Map Coming Soon</p>
                     <p className="text-[#7D8471] text-sm mt-1">Bd Abdelkrim Al Khattabi, Marrakech</p>
                   </div>
@@ -299,7 +299,7 @@ export default function ContactPage() {
                   href="https://maps.google.com/?q=Marrakech+Morocco"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 mt-6 text-[#8B1538] font-medium hover:underline"
+                  className="inline-flex items-center gap-2 mt-6 text-[#C9A227] font-medium hover:underline"
                 >
                   Open in Google Maps
                   <ArrowRight className="w-4 h-4" />

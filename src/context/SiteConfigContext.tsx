@@ -75,7 +75,7 @@ interface SiteConfigContextType {
 const defaultConfig: SiteConfig = {
   logo: {
     url: '',
-    alt: 'Palais Rouge Immobilier',
+    alt: 'Atlas Marrakech Immobilier',
   },
   favicon: '/favicon.ico',
   heroImages: [
@@ -86,10 +86,10 @@ const defaultConfig: SiteConfig = {
   heroTitle: 'L\'Excellence Immobilière',
   heroSubtitle: 'Des propriétés d\'exception pour une clientèle exigeante',
   socialLinks: [
-    { platform: 'instagram', url: 'https://instagram.com/palaisrouge', enabled: true },
-    { platform: 'linkedin', url: 'https://linkedin.com/company/palaisrouge', enabled: true },
-    { platform: 'twitter', url: 'https://twitter.com/palaisrouge', enabled: true },
-    { platform: 'facebook', url: 'https://facebook.com/palaisrouge', enabled: false },
+    { platform: 'instagram', url: 'https://instagram.com/atlasmarrakech', enabled: true },
+    { platform: 'linkedin', url: 'https://linkedin.com/company/atlasmarrakech', enabled: true },
+    { platform: 'twitter', url: 'https://twitter.com/atlasmarrakech', enabled: true },
+    { platform: 'facebook', url: 'https://facebook.com/atlasmarrakech', enabled: false },
   ],
   homeSections: [
     { id: 'hero', type: 'hero', enabled: true, order: 1 },
@@ -98,10 +98,10 @@ const defaultConfig: SiteConfig = {
     { id: 'why-choose', type: 'why-choose', enabled: true, order: 4 },
     { id: 'cta', type: 'cta', enabled: true, order: 5 },
   ],
-  contactEmail: 'contact@palaisrouge.ma',
+  contactEmail: 'contact@atlasmarrakech.ma',
   contactPhone: '+212 524 43 00 00',
   contactAddress: 'Bd Abdelkrim Al Khattabi, Marrakech 40000, Morocco',
-  companyName: 'Palais Rouge Immobilier',
+  companyName: 'Atlas Marrakech Immobilier',
   companyTagline: 'L\'Excellence Immobilière depuis 1985',
   legalPages: {
     privacyPolicy: { enabled: true, title: 'Confidentialité' },

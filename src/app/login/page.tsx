@@ -57,20 +57,20 @@ export default function LoginPage() {
         {/* Left side - Branding */}
         <div className="hidden lg:flex lg:w-1/2 bg-[#1A1A1A] p-12 flex-col justify-between relative overflow-hidden min-h-full">
           {/* Decorative elements */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#8B1538]/5 rounded-full blur-3xl" />
+          <div className="absolute top-0 right-0 w-96 h-96 bg-[#C9A227]/5 rounded-full blur-3xl" />
           <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#7D8471]/10 rounded-full blur-3xl" />
           
           <div className="relative z-10">
             <Link href="/" className="inline-block">
               <span className="font-display text-2xl text-white tracking-tight">
-                Palais<span className="text-[#8B1538]">.</span>Rouge
+                Atlas<span className="text-[#C9A227]">.</span>Marrakech
               </span>
             </Link>
           </div>
 
           <div className="relative z-10 space-y-8">
             <div>
-              <span className="text-[#8B1538] text-xs tracking-[0.3em] uppercase mb-4 block">
+              <span className="text-[#C9A227] text-xs tracking-[0.3em] uppercase mb-4 block">
                 {t('auth.welcome_back')}
               </span>
               <h1 className="font-display text-4xl lg:text-5xl text-white leading-[1.1]">
@@ -100,7 +100,7 @@ export default function LoginPage() {
           </div>
 
           <div className="relative z-10 text-white/30 text-sm">
-            &copy; {new Date().getFullYear()} Palais Rouge Immobilier. All rights reserved.
+            &copy; {new Date().getFullYear()} Atlas Marrakech Immobilier. All rights reserved.
           </div>
         </div>
 
@@ -116,7 +116,7 @@ export default function LoginPage() {
             <div className="lg:hidden mb-12">
               <Link href="/" className="inline-block">
                 <span className="font-display text-2xl text-[#1A1A1A] tracking-tight">
-                  Palais<span className="text-[#8B1538]">.</span>Rouge
+                  Atlas<span className="text-[#C9A227]">.</span>Marrakech
                 </span>
               </Link>
             </div>

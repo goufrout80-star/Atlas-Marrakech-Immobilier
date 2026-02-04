@@ -95,7 +95,7 @@ export default function SellingGuidePage() {
               <motion.span
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-[#8B1538] text-xs tracking-[0.3em] uppercase mb-4 block"
+                className="text-[#C9A227] text-xs tracking-[0.3em] uppercase mb-4 block"
               >
                 Expert Guide
               </motion.span>
@@ -124,7 +124,7 @@ export default function SellingGuidePage() {
               >
                 <Link
                   href="/sell"
-                  className="px-6 py-3 bg-[#8B1538] text-white font-medium hover:bg-[#6B0F2B] transition-colors"
+                  className="px-6 py-3 bg-[#C9A227] text-white font-medium hover:bg-[#A6851E] transition-colors"
                 >
                   Get Free Valuation
                 </Link>
@@ -142,7 +142,7 @@ export default function SellingGuidePage() {
                 alt="Luxury villa for sale"
                 className="w-full aspect-[4/3] object-cover"
               />
-              <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-[#8B1538] flex items-center justify-center">
+              <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-[#C9A227] flex items-center justify-center">
                 <TrendingUp className="w-12 h-12 text-white" />
               </div>
             </div>
@@ -168,7 +168,7 @@ export default function SellingGuidePage() {
                 transition={{ delay: idx * 0.1 }}
                 className="text-center"
               >
-                <stat.icon className="w-8 h-8 text-[#8B1538] mx-auto mb-3" />
+                <stat.icon className="w-8 h-8 text-[#C9A227] mx-auto mb-3" />
                 <p className="font-display text-3xl text-[#1A1A1A]">{stat.value}</p>
                 <p className="text-sm text-[#7D8471]">{stat.label}</p>
               </motion.div>
@@ -181,7 +181,7 @@ export default function SellingGuidePage() {
       <section className="py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <span className="text-[#8B1538] text-xs tracking-[0.3em] uppercase mb-4 block">
+            <span className="text-[#C9A227] text-xs tracking-[0.3em] uppercase mb-4 block">
               The Process
             </span>
             <h2 className="font-display text-3xl md:text-4xl text-[#1A1A1A] mb-4">
@@ -200,13 +200,13 @@ export default function SellingGuidePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
-                className="relative bg-white border border-[#EDE9E3] p-6 hover:border-[#8B1538] transition-colors"
+                className="relative bg-white border border-[#EDE9E3] p-6 hover:border-[#C9A227] transition-colors"
               >
-                <div className="absolute -top-3 -left-3 w-8 h-8 bg-[#8B1538] text-white flex items-center justify-center font-display text-sm">
+                <div className="absolute -top-3 -left-3 w-8 h-8 bg-[#C9A227] text-white flex items-center justify-center font-display text-sm">
                   {idx + 1}
                 </div>
                 <div className="w-12 h-12 bg-[#F8F6F3] flex items-center justify-center mb-4">
-                  <step.icon className="w-6 h-6 text-[#8B1538]" />
+                  <step.icon className="w-6 h-6 text-[#C9A227]" />
                 </div>
                 <h3 className="font-display text-lg text-[#1A1A1A] mb-2">{step.title}</h3>
                 <p className="text-sm text-[#7D8471]">{step.description}</p>
@@ -239,11 +239,11 @@ export default function SellingGuidePage() {
                 className="bg-white border border-[#EDE9E3] p-6"
               >
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-[#8B1538]/10 flex items-center justify-center flex-shrink-0">
-                    {idx === 0 && <Home className="w-6 h-6 text-[#8B1538]" />}
-                    {idx === 1 && <Star className="w-6 h-6 text-[#8B1538]" />}
-                    {idx === 2 && <TrendingUp className="w-6 h-6 text-[#8B1538]" />}
-                    {idx === 3 && <DollarSign className="w-6 h-6 text-[#8B1538]" />}
+                  <div className="w-12 h-12 bg-[#C9A227]/10 flex items-center justify-center flex-shrink-0">
+                    {idx === 0 && <Home className="w-6 h-6 text-[#C9A227]" />}
+                    {idx === 1 && <Star className="w-6 h-6 text-[#C9A227]" />}
+                    {idx === 2 && <TrendingUp className="w-6 h-6 text-[#C9A227]" />}
+                    {idx === 3 && <DollarSign className="w-6 h-6 text-[#C9A227]" />}
                   </div>
                   <div>
                     <h3 className="font-display text-lg text-[#1A1A1A] mb-2">{factor.title}</h3>
@@ -276,7 +276,7 @@ export default function SellingGuidePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
-                className="bg-white border border-[#EDE9E3] p-6 hover:border-[#8B1538] transition-colors"
+                className="bg-white border border-[#EDE9E3] p-6 hover:border-[#C9A227] transition-colors"
               >
                 <h3 className="font-display text-lg text-[#1A1A1A] mb-3">{tip.title}</h3>
                 <p className="text-sm text-[#7D8471]">{tip.content || tip.description}</p>
@@ -298,7 +298,7 @@ export default function SellingGuidePage() {
             </p>
             <Link
               href="/faq"
-              className="inline-flex items-center gap-2 text-[#8B1538] font-medium hover:underline"
+              className="inline-flex items-center gap-2 text-[#C9A227] font-medium hover:underline"
             >
               View All FAQs
               <ArrowRight className="w-4 h-4" />
@@ -350,7 +350,7 @@ export default function SellingGuidePage() {
           <div className="flex flex-wrap gap-4 justify-center">
             <Link
               href="/sell"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#8B1538] text-white font-medium hover:bg-[#6B0F2B] transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[#C9A227] text-white font-medium hover:bg-[#A6851E] transition-colors"
             >
               <DollarSign className="w-5 h-5" />
               Request Valuation

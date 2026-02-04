@@ -23,10 +23,10 @@ function FAQAccordion({ item, isOpen, onClick }: { item: FAQItem; isOpen: boolea
     <div className="border-b border-[#EDE9E3]">
       <button
         onClick={onClick}
-        className="w-full py-5 flex items-center justify-between text-left hover:text-[#8B1538] transition-colors"
+        className="w-full py-5 flex items-center justify-between text-left hover:text-[#C9A227] transition-colors"
       >
         <span className="font-medium text-[#1A1A1A] pr-8">{item.question}</span>
-        <ChevronDown className={`w-5 h-5 text-[#8B1538] flex-shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+        <ChevronDown className={`w-5 h-5 text-[#C9A227] flex-shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
       </button>
       <AnimatePresence>
         {isOpen && (
@@ -116,7 +116,7 @@ export default function FAQPage() {
             <motion.span
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-[#8B1538] text-xs tracking-[0.3em] uppercase mb-4 block"
+              className="text-[#C9A227] text-xs tracking-[0.3em] uppercase mb-4 block"
             >
               {t('faq.help_center')}
             </motion.span>
@@ -150,7 +150,7 @@ export default function FAQPage() {
                 placeholder={t('faq.search_placeholder')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-4 bg-white border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#8B1538] transition-colors"
+                className="w-full pl-12 pr-4 py-4 bg-white border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#C9A227] transition-colors"
               />
             </motion.div>
           </div>
@@ -164,7 +164,7 @@ export default function FAQPage() {
                 onClick={() => setActiveCategory(null)}
                 className={`px-4 py-2 text-sm font-medium transition-colors ${
                   activeCategory === null
-                    ? 'bg-[#8B1538] text-white'
+                    ? 'bg-[#C9A227] text-white'
                     : 'bg-[#F8F6F3] text-[#4A4A4A] hover:bg-[#EDE9E3]'
                 }`}
               >
@@ -176,7 +176,7 @@ export default function FAQPage() {
                   onClick={() => setActiveCategory(category.title)}
                   className={`px-4 py-2 text-sm font-medium transition-colors ${
                     activeCategory === category.title
-                      ? 'bg-[#8B1538] text-white'
+                      ? 'bg-[#C9A227] text-white'
                       : 'bg-[#F8F6F3] text-[#4A4A4A] hover:bg-[#EDE9E3]'
                   }`}
                 >
@@ -202,7 +202,7 @@ export default function FAQPage() {
                     setSearchQuery('');
                     setActiveCategory(null);
                   }}
-                  className="px-6 py-3 bg-[#8B1538] text-white font-medium hover:bg-[#6B0F2B] transition-colors"
+                  className="px-6 py-3 bg-[#C9A227] text-white font-medium hover:bg-[#A6851E] transition-colors"
                 >
                   {t('faq.clear_search')}
                 </button>
@@ -236,21 +236,21 @@ export default function FAQPage() {
               <div className="flex flex-wrap gap-4 justify-center">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#8B1538] text-white font-medium hover:bg-[#6B0F2B] transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#C9A227] text-white font-medium hover:bg-[#A6851E] transition-colors"
                 >
                   <MessageCircle className="w-5 h-5" />
                   {t('faq.contact_us')}
                 </Link>
                 <a
                   href="tel:+212524430000"
-                  className="inline-flex items-center gap-2 px-6 py-3 border border-[#EDE9E3] text-[#1A1A1A] font-medium hover:border-[#8B1538] transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 border border-[#EDE9E3] text-[#1A1A1A] font-medium hover:border-[#C9A227] transition-colors"
                 >
                   <Phone className="w-5 h-5" />
                   +212 524 43 00 00
                 </a>
                 <a
                   href="mailto:support@palaisrouge.ma"
-                  className="inline-flex items-center gap-2 px-6 py-3 border border-[#EDE9E3] text-[#1A1A1A] font-medium hover:border-[#8B1538] transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 border border-[#EDE9E3] text-[#1A1A1A] font-medium hover:border-[#C9A227] transition-colors"
                 >
                   <Mail className="w-5 h-5" />
                   {t('faq.email_support')}

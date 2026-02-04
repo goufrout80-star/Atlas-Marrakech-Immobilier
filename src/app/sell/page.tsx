@@ -86,7 +86,7 @@ export default function SellPage() {
           <motion.span
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-[#8B1538] text-xs tracking-[0.3em] uppercase mb-4 block"
+            className="text-[#C9A227] text-xs tracking-[0.3em] uppercase mb-4 block"
           >
             Sell With Confidence
           </motion.span>
@@ -115,7 +115,7 @@ export default function SellPage() {
           >
             <a
               href="#get-started"
-              className="px-8 py-4 bg-[#8B1538] text-white font-medium hover:bg-[#6B0F2B] transition-colors"
+              className="px-8 py-4 bg-[#C9A227] text-white font-medium hover:bg-[#A6851E] transition-colors"
             >
               Get Free Valuation
             </a>
@@ -141,7 +141,7 @@ export default function SellPage() {
                 transition={{ delay: idx * 0.1 }}
                 className="text-center"
               >
-                <stat.icon className="w-8 h-8 text-[#8B1538] mx-auto mb-3" />
+                <stat.icon className="w-8 h-8 text-[#C9A227] mx-auto mb-3" />
                 <p className="font-display text-3xl text-[#1A1A1A]">{stat.value}</p>
                 <p className="text-sm text-[#7D8471]">{stat.label}</p>
               </motion.div>
@@ -154,7 +154,7 @@ export default function SellPage() {
       <section className="py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <span className="text-[#8B1538] text-xs tracking-[0.3em] uppercase mb-4 block">
+            <span className="text-[#C9A227] text-xs tracking-[0.3em] uppercase mb-4 block">
               Our Process
             </span>
             <h2 className="font-display text-3xl md:text-4xl text-[#1A1A1A] mb-4">
@@ -174,13 +174,13 @@ export default function SellPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
-                className="relative bg-white border border-[#EDE9E3] p-6 hover:border-[#8B1538] transition-colors"
+                className="relative bg-white border border-[#EDE9E3] p-6 hover:border-[#C9A227] transition-colors"
               >
-                <div className="absolute -top-3 -left-3 w-8 h-8 bg-[#8B1538] text-white flex items-center justify-center font-display text-sm">
+                <div className="absolute -top-3 -left-3 w-8 h-8 bg-[#C9A227] text-white flex items-center justify-center font-display text-sm">
                   {idx + 1}
                 </div>
                 <div className="w-12 h-12 bg-[#F8F6F3] flex items-center justify-center mb-4">
-                  <step.icon className="w-6 h-6 text-[#8B1538]" />
+                  <step.icon className="w-6 h-6 text-[#C9A227]" />
                 </div>
                 <h3 className="font-display text-lg text-[#1A1A1A] mb-2">{step.title}</h3>
                 <p className="text-sm text-[#7D8471]">{step.description}</p>
@@ -195,7 +195,7 @@ export default function SellPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <span className="text-[#8B1538] text-xs tracking-[0.3em] uppercase mb-4 block">
+              <span className="text-[#C9A227] text-xs tracking-[0.3em] uppercase mb-4 block">
                 Why Palais Rouge
               </span>
               <h2 className="font-display text-3xl md:text-4xl text-[#1A1A1A] mb-6">
@@ -211,14 +211,14 @@ export default function SellPage() {
                   'Transparent communication and reporting',
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-center gap-3">
-                    <CheckCircle className="w-5 h-5 text-[#8B1538] flex-shrink-0" />
+                    <CheckCircle className="w-5 h-5 text-[#C9A227] flex-shrink-0" />
                     <span className="text-[#4A4A4A]">{item}</span>
                   </div>
                 ))}
               </div>
               <Link
                 href="/agents"
-                className="inline-flex items-center gap-2 mt-8 text-[#8B1538] font-medium hover:underline"
+                className="inline-flex items-center gap-2 mt-8 text-[#C9A227] font-medium hover:underline"
               >
                 Meet Our Agents
                 <ArrowRight className="w-4 h-4" />
@@ -233,7 +233,7 @@ export default function SellPage() {
               <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm p-6">
                 <p className="text-sm text-[#7D8471] mb-2">Recent Sale</p>
                 <p className="font-display text-xl text-[#1A1A1A]">Villa Majorelle</p>
-                <p className="text-[#8B1538] font-medium">Sold 12% above asking price</p>
+                <p className="text-[#C9A227] font-medium">Sold 12% above asking price</p>
               </div>
             </div>
           </div>
@@ -244,7 +244,7 @@ export default function SellPage() {
       <section id="get-started" className="py-16 lg:py-24">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <span className="text-[#8B1538] text-xs tracking-[0.3em] uppercase mb-4 block">
+            <span className="text-[#C9A227] text-xs tracking-[0.3em] uppercase mb-4 block">
               Get Started
             </span>
             <h2 className="font-display text-3xl md:text-4xl text-[#1A1A1A] mb-4">
@@ -266,7 +266,7 @@ export default function SellPage() {
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-4 py-3 bg-[#F8F6F3] border border-[#EDE9E3] focus:outline-none focus:border-[#8B1538]"
+                  className="w-full px-4 py-3 bg-[#F8F6F3] border border-[#EDE9E3] focus:outline-none focus:border-[#C9A227]"
                 />
               </div>
               <div>
@@ -278,7 +278,7 @@ export default function SellPage() {
                   required
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full px-4 py-3 bg-[#F8F6F3] border border-[#EDE9E3] focus:outline-none focus:border-[#8B1538]"
+                  className="w-full px-4 py-3 bg-[#F8F6F3] border border-[#EDE9E3] focus:outline-none focus:border-[#C9A227]"
                 />
               </div>
             </div>
@@ -293,7 +293,7 @@ export default function SellPage() {
                   required
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  className="w-full px-4 py-3 bg-[#F8F6F3] border border-[#EDE9E3] focus:outline-none focus:border-[#8B1538]"
+                  className="w-full px-4 py-3 bg-[#F8F6F3] border border-[#EDE9E3] focus:outline-none focus:border-[#C9A227]"
                 />
               </div>
               <div>
@@ -304,7 +304,7 @@ export default function SellPage() {
                   required
                   value={formData.propertyType}
                   onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
-                  className="w-full px-4 py-3 bg-[#F8F6F3] border border-[#EDE9E3] focus:outline-none focus:border-[#8B1538]"
+                  className="w-full px-4 py-3 bg-[#F8F6F3] border border-[#EDE9E3] focus:outline-none focus:border-[#C9A227]"
                 >
                   <option value="">Select type</option>
                   <option value="villa">Villa</option>
@@ -328,7 +328,7 @@ export default function SellPage() {
                   placeholder="City, neighborhood"
                   value={formData.location}
                   onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                  className="w-full px-4 py-3 bg-[#F8F6F3] border border-[#EDE9E3] focus:outline-none focus:border-[#8B1538]"
+                  className="w-full px-4 py-3 bg-[#F8F6F3] border border-[#EDE9E3] focus:outline-none focus:border-[#C9A227]"
                 />
               </div>
               <div>
@@ -338,7 +338,7 @@ export default function SellPage() {
                 <select
                   value={formData.timeline}
                   onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
-                  className="w-full px-4 py-3 bg-[#F8F6F3] border border-[#EDE9E3] focus:outline-none focus:border-[#8B1538]"
+                  className="w-full px-4 py-3 bg-[#F8F6F3] border border-[#EDE9E3] focus:outline-none focus:border-[#C9A227]"
                 >
                   <option value="">When do you want to sell?</option>
                   <option value="asap">As soon as possible</option>
@@ -359,13 +359,13 @@ export default function SellPage() {
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                 placeholder="Tell us more about your property..."
-                className="w-full px-4 py-3 bg-[#F8F6F3] border border-[#EDE9E3] focus:outline-none focus:border-[#8B1538] resize-none"
+                className="w-full px-4 py-3 bg-[#F8F6F3] border border-[#EDE9E3] focus:outline-none focus:border-[#C9A227] resize-none"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full py-4 bg-[#8B1538] text-white font-medium hover:bg-[#6B0F2B] transition-colors"
+              className="w-full py-4 bg-[#C9A227] text-white font-medium hover:bg-[#A6851E] transition-colors"
             >
               Request Free Valuation
             </button>

@@ -50,7 +50,7 @@ function NavDropdownMenu({ label, items, isActive }: { label: string; items: Dro
       <button
         className={cn(
           'flex items-center gap-1 px-4 py-2 text-sm font-medium transition-colors',
-          isOpen || isActive ? 'text-[#8B1538]' : 'text-[#3D3936] hover:text-[#8B1538]'
+          isOpen || isActive ? 'text-[#C9A227]' : 'text-[#3D3936] hover:text-[#C9A227]'
         )}
       >
         {label}
@@ -74,11 +74,11 @@ function NavDropdownMenu({ label, items, isActive }: { label: string; items: Dro
                   className="flex items-start gap-3 p-3 hover:bg-[#FAF9F7] transition-colors group"
                   onClick={() => setIsOpen(false)}
                 >
-                  <div className="w-10 h-10 bg-[#F5F3EF] flex items-center justify-center flex-shrink-0 group-hover:bg-[#8B1538]/10">
-                    <item.icon className="w-5 h-5 text-[#8B1538]" />
+                  <div className="w-10 h-10 bg-[#F5F3EF] flex items-center justify-center flex-shrink-0 group-hover:bg-[#C9A227]/10">
+                    <item.icon className="w-5 h-5 text-[#C9A227]" />
                   </div>
                   <div>
-                    <p className="font-medium text-[#1A1818] text-sm">{item.label}</p>
+                    <p className="font-medium text-[#C9A227] text-sm">{item.label}</p>
                     <p className="text-xs text-[#8A8178] mt-0.5">{item.description}</p>
                   </div>
                 </Link>
@@ -145,11 +145,11 @@ export function Navbar() {
         <div className="flex items-center justify-between h-[72px]">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-[#8B1538] flex items-center justify-center">
-              <span className="text-white font-display font-bold text-lg">PR</span>
+            <div className="w-10 h-10 bg-[#C9A227] flex items-center justify-center">
+              <span className="text-white font-display font-bold text-lg">AM</span>
             </div>
             <div className="flex flex-col">
-              <span className="text-lg font-display font-semibold text-[#1A1818] leading-tight">Palais Rouge</span>
+              <span className="text-lg font-display font-semibold text-[#C9A227] leading-tight">Atlas Marrakech</span>
               <span className="text-[10px] tracking-[0.2em] text-[#8A8178] uppercase">Immobilier</span>
             </div>
           </Link>
@@ -163,7 +163,7 @@ export function Navbar() {
               href="/properties"
               className={cn(
                 'px-4 py-2 text-sm font-medium transition-colors',
-                isActive('/properties') ? 'text-[#8B1538]' : 'text-[#3D3936] hover:text-[#8B1538]'
+                isActive('/properties') ? 'text-[#C9A227]' : 'text-[#3D3936] hover:text-[#C9A227]'
               )}
             >
               {t('common.all_properties')}
@@ -181,27 +181,27 @@ export function Navbar() {
                   className={cn(
                     'flex items-center space-x-2 px-3 py-2 text-sm font-medium transition-colors',
                     pathname.includes('dashboard')
-                      ? 'text-[#8B1538]'
-                      : 'text-[#3D3936] hover:text-[#8B1538]'
+                      ? 'text-[#C9A227]'
+                      : 'text-[#3D3936] hover:text-[#C9A227]'
                   )}
                 >
                   <LayoutDashboard className="w-4 h-4" />
                   <span>{t('common.dashboard')}</span>
                 </Link>
                 <div className="flex items-center space-x-2 px-3 py-1.5 bg-[#F5F3EF] border border-[#E8E4DC]">
-                  <div className="w-7 h-7 bg-[#8B1538] flex items-center justify-center">
+                  <div className="w-7 h-7 bg-[#C9A227] flex items-center justify-center">
                     <span className="text-white text-xs font-medium">
                       {user?.name?.charAt(0).toUpperCase()}
                     </span>
                   </div>
-                  <span className="text-sm font-medium text-[#1A1818]">{user?.name}</span>
-                  <span className="text-xs px-2 py-0.5 bg-[#8B1538]/10 text-[#8B1538] capitalize">
+                  <span className="text-sm font-medium text-[#C9A227]">{user?.name}</span>
+                  <span className="text-xs px-2 py-0.5 bg-[#C9A227]/10 text-[#C9A227] capitalize">
                     {user?.role}
                   </span>
                 </div>
                 <button
                   onClick={logout}
-                  className="p-2 text-[#3D3936] hover:text-[#8B1538] hover:bg-[#8B1538]/5 transition-colors"
+                  className="p-2 text-[#3D3936] hover:text-[#C9A227] hover:bg-[#C9A227]/5 transition-colors"
                   title="Logout"
                 >
                   <LogOut className="w-5 h-5" />
@@ -210,12 +210,12 @@ export function Navbar() {
             ) : (
               <>
                 <Link href="/login">
-                  <Button variant="ghost" size="sm" className="text-[#3D3936] hover:text-[#8B1538]">
+                  <Button variant="ghost" size="sm" className="text-[#3D3936] hover:text-[#C9A227]">
                     {t('common.sign_in')}
                   </Button>
                 </Link>
                 <Link href="/login">
-                  <button className="px-5 py-2.5 bg-[#8B1538] text-white text-sm font-medium hover:bg-[#6B0F2B] transition-colors">
+                  <button className="px-5 py-2.5 bg-[#C9A227] text-white text-sm font-medium hover:bg-[#C9A227]/90 transition-colors">
                     {t('common.get_started')}
                   </button>
                 </Link>
@@ -275,9 +275,9 @@ export function Navbar() {
                             onClick={() => setIsOpen(false)}
                             className="flex items-center gap-3 px-6 py-3 hover:bg-[#E8E4DC] transition-colors"
                           >
-                            <item.icon className="w-4 h-4 text-[#8B1538]" />
+                            <item.icon className="w-4 h-4 text-[#C9A227]" />
                             <div>
-                              <p className="text-sm font-medium text-[#1A1818]">{item.label}</p>
+                              <p className="text-sm font-medium text-[#C9A227]">{item.label}</p>
                               <p className="text-xs text-[#8A8178]">{item.description}</p>
                             </div>
                           </Link>
@@ -294,7 +294,7 @@ export function Navbar() {
                 className={cn(
                   'flex items-center space-x-3 px-4 py-3 text-sm font-medium transition-colors',
                   isActive('/properties')
-                    ? 'bg-[#8B1538]/5 text-[#8B1538]'
+                    ? 'bg-[#C9A227]/5 text-[#C9A227]'
                     : 'text-[#3D3936] hover:bg-[#F5F3EF]'
                 )}
               >
@@ -315,13 +315,13 @@ export function Navbar() {
                   <div className="pt-2 border-t border-[#E8E4DC]">
                     <div className="flex items-center justify-between px-4 py-3">
                       <div className="flex items-center space-x-3">
-                        <div className="w-10 h-10 bg-[#8B1538] flex items-center justify-center">
+                        <div className="w-10 h-10 bg-[#C9A227] flex items-center justify-center">
                           <span className="text-white font-medium">
                             {user?.name?.charAt(0).toUpperCase()}
                           </span>
                         </div>
                         <div>
-                          <p className="font-medium text-[#1A1818]">{user?.name}</p>
+                          <p className="font-medium text-[#C9A227]">{user?.name}</p>
                           <p className="text-sm text-[#8A8178] capitalize">{user?.role}</p>
                         </div>
                       </div>
@@ -330,7 +330,7 @@ export function Navbar() {
                           logout();
                           setIsOpen(false);
                         }}
-                        className="p-2 text-[#8B1538] hover:bg-[#8B1538]/5"
+                        className="p-2 text-[#C9A227] hover:bg-[#C9A227]/5"
                       >
                         <LogOut className="w-5 h-5" />
                       </button>
@@ -340,12 +340,12 @@ export function Navbar() {
               ) : (
                 <div className="pt-2 border-t border-[#E8E4DC] space-y-2">
                   <Link href="/login" onClick={() => setIsOpen(false)}>
-                    <button className="w-full px-4 py-3 border border-[#E8E4DC] text-[#1A1818] font-medium hover:bg-[#F5F3EF] transition-colors">
+                    <button className="w-full px-4 py-3 border border-[#E8E4DC] text-[#C9A227] font-medium hover:bg-[#F5F3EF] transition-colors">
                       {t('common.sign_in')}
                     </button>
                   </Link>
                   <Link href="/login" onClick={() => setIsOpen(false)}>
-                    <button className="w-full px-4 py-3 bg-[#8B1538] text-white font-medium hover:bg-[#6B0F2B] transition-colors">
+                    <button className="w-full px-4 py-3 bg-[#C9A227] text-white font-medium hover:bg-[#C9A227]/90 transition-colors">
                       {t('common.get_started')}
                     </button>
                   </Link>

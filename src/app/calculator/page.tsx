@@ -58,7 +58,7 @@ export default function CalculatorPage() {
           <motion.span
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-[#8B1538] text-xs tracking-[0.3em] uppercase mb-4 block"
+            className="text-[#C9A227] text-xs tracking-[0.3em] uppercase mb-4 block"
           >
             {t('common.calculator')}
           </motion.span>
@@ -88,7 +88,7 @@ export default function CalculatorPage() {
             {/* Input Section */}
             <div className="bg-white border border-[#EDE9E3] p-6 lg:p-8">
               <h2 className="font-display text-2xl text-[#1A1A1A] mb-6 flex items-center gap-3">
-                <Calculator className="w-6 h-6 text-[#8B1538]" />
+                <Calculator className="w-6 h-6 text-[#C9A227]" />
                 {t('calculator.loan_term')}
               </h2>
 
@@ -104,7 +104,7 @@ export default function CalculatorPage() {
                       onClick={() => setCurrency(c)}
                       className={`px-4 py-2 text-sm font-medium transition-colors ${
                         currency === c
-                          ? 'bg-[#8B1538] text-white'
+                          ? 'bg-[#C9A227] text-white'
                           : 'bg-[#F8F6F3] text-[#4A4A4A] hover:bg-[#EDE9E3]'
                       }`}
                     >
@@ -132,7 +132,7 @@ export default function CalculatorPage() {
                   step="50000"
                   value={propertyPrice}
                   onChange={(e) => setPropertyPrice(Number(e.target.value))}
-                  className="w-full h-2 bg-[#EDE9E3] appearance-none cursor-pointer accent-[#8B1538]"
+                  className="w-full h-2 bg-[#EDE9E3] appearance-none cursor-pointer accent-[#C9A227]"
                 />
                 <div className="flex justify-between text-xs text-[#7D8471] mt-1">
                   <span>{formatCurrency(100000)}</span>
@@ -158,7 +158,7 @@ export default function CalculatorPage() {
                   step="1"
                   value={downPayment}
                   onChange={(e) => setDownPayment(Number(e.target.value))}
-                  className="w-full h-2 bg-[#EDE9E3] appearance-none cursor-pointer accent-[#8B1538]"
+                  className="w-full h-2 bg-[#EDE9E3] appearance-none cursor-pointer accent-[#C9A227]"
                 />
                 <div className="flex justify-between text-xs text-[#7D8471] mt-1">
                   <span>5%</span>
@@ -184,7 +184,7 @@ export default function CalculatorPage() {
                   step="1"
                   value={loanTerm}
                   onChange={(e) => setLoanTerm(Number(e.target.value))}
-                  className="w-full h-2 bg-[#EDE9E3] appearance-none cursor-pointer accent-[#8B1538]"
+                  className="w-full h-2 bg-[#EDE9E3] appearance-none cursor-pointer accent-[#C9A227]"
                 />
                 <div className="flex justify-between text-xs text-[#7D8471] mt-1">
                   <span>5 {t('calculator.years')}</span>
@@ -210,7 +210,7 @@ export default function CalculatorPage() {
                   step="0.1"
                   value={interestRate}
                   onChange={(e) => setInterestRate(Number(e.target.value))}
-                  className="w-full h-2 bg-[#EDE9E3] appearance-none cursor-pointer accent-[#8B1538]"
+                  className="w-full h-2 bg-[#EDE9E3] appearance-none cursor-pointer accent-[#C9A227]"
                 />
                 <div className="flex justify-between text-xs text-[#7D8471] mt-1">
                   <span>1%</span>
@@ -218,8 +218,8 @@ export default function CalculatorPage() {
                 </div>
               </div>
 
-              <div className="p-4 bg-[#8B1538]/5 border border-[#8B1538]/20 flex items-start gap-3">
-                <Info className="w-5 h-5 text-[#8B1538] flex-shrink-0 mt-0.5" />
+              <div className="p-4 bg-[#C9A227]/5 border border-[#C9A227]/20 flex items-start gap-3">
+                <Info className="w-5 h-5 text-[#C9A227] flex-shrink-0 mt-0.5" />
                 <p className="text-sm text-[#4A4A4A]">
                   This calculator provides estimates only. Actual rates and terms may vary. 
                   Contact us for personalized mortgage advice.
@@ -252,7 +252,7 @@ export default function CalculatorPage() {
                 </div>
                 <div className="bg-white border border-[#EDE9E3] p-5">
                   <p className="text-[#7D8471] text-sm mb-1">Total Interest</p>
-                  <p className="font-display text-xl text-[#8B1538]">
+                  <p className="font-display text-xl text-[#C9A227]">
                     {formatCurrency(calculations.totalInterest)}
                   </p>
                 </div>
@@ -269,7 +269,7 @@ export default function CalculatorPage() {
                 <h3 className="font-display text-lg text-[#1A1A1A] mb-4">Payment Breakdown</h3>
                 <div className="h-4 flex overflow-hidden mb-4">
                   <div 
-                    className="bg-[#8B1538] h-full"
+                    className="bg-[#C9A227] h-full"
                     style={{ width: `${(calculations.principal / calculations.totalPayment) * 100}%` }}
                   />
                   <div 
@@ -279,7 +279,7 @@ export default function CalculatorPage() {
                 </div>
                 <div className="flex justify-between text-sm">
                   <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 bg-[#8B1538]" />
+                    <div className="w-3 h-3 bg-[#C9A227]" />
                     <span className="text-[#7D8471]">Principal</span>
                   </div>
                   <div className="flex items-center gap-2">
@@ -293,7 +293,7 @@ export default function CalculatorPage() {
               <div className="mt-8 flex flex-col sm:flex-row gap-4">
                 <Link
                   href="/contact"
-                  className="flex-1 py-4 bg-[#8B1538] text-white font-medium text-center hover:bg-[#6B0F2B] transition-colors"
+                  className="flex-1 py-4 bg-[#C9A227] text-white font-medium text-center hover:bg-[#A6851E] transition-colors"
                 >
                   Get Pre-Approved
                 </Link>
@@ -331,7 +331,7 @@ export default function CalculatorPage() {
               }
             ].map((tip, idx) => (
               <div key={idx} className="bg-white border border-[#EDE9E3] p-6">
-                <div className="w-10 h-10 bg-[#8B1538] text-white flex items-center justify-center font-display mb-4">
+                <div className="w-10 h-10 bg-[#C9A227] text-white flex items-center justify-center font-display mb-4">
                   {idx + 1}
                 </div>
                 <h3 className="font-display text-lg text-[#1A1A1A] mb-2">{tip.title}</h3>

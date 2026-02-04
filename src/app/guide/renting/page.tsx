@@ -75,7 +75,7 @@ export default function RentingGuidePage() {
               <motion.span
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-[#8B1538] text-xs tracking-[0.3em] uppercase mb-4 block"
+                className="text-[#C9A227] text-xs tracking-[0.3em] uppercase mb-4 block"
               >
                 Ultimate Guide
               </motion.span>
@@ -104,7 +104,7 @@ export default function RentingGuidePage() {
               >
                 <Link
                   href="/properties?type=RENT"
-                  className="px-6 py-3 bg-[#8B1538] text-white font-medium hover:bg-[#6B0F2B] transition-colors"
+                  className="px-6 py-3 bg-[#C9A227] text-white font-medium hover:bg-[#A6851E] transition-colors"
                 >
                   Browse Rentals
                 </Link>
@@ -122,7 +122,7 @@ export default function RentingGuidePage() {
                 alt="Modern apartment interior"
                 className="w-full aspect-[4/3] object-cover"
               />
-              <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-[#8B1538] flex items-center justify-center">
+              <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-[#C9A227] flex items-center justify-center">
                 <Key className="w-12 h-12 text-white" />
               </div>
             </div>
@@ -152,7 +152,7 @@ export default function RentingGuidePage() {
                 transition={{ delay: idx * 0.1 }}
                 className="bg-[#F8F6F3] p-5 border border-[#EDE9E3]"
               >
-                <div className="w-8 h-8 bg-[#8B1538] text-white flex items-center justify-center font-display text-sm mb-3">
+                <div className="w-8 h-8 bg-[#C9A227] text-white flex items-center justify-center font-display text-sm mb-3">
                   {idx + 1}
                 </div>
                 <p className="text-sm text-[#4A4A4A]">{item}</p>
@@ -166,7 +166,7 @@ export default function RentingGuidePage() {
       <section className="py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <span className="text-[#8B1538] text-xs tracking-[0.3em] uppercase mb-4 block">
+            <span className="text-[#C9A227] text-xs tracking-[0.3em] uppercase mb-4 block">
               Know Your Rights
             </span>
             <h2 className="font-display text-3xl md:text-4xl text-[#1A1A1A] mb-4">
@@ -185,9 +185,9 @@ export default function RentingGuidePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
-                className="flex gap-4 p-6 bg-white border border-[#EDE9E3] hover:border-[#8B1538] transition-colors"
+                className="flex gap-4 p-6 bg-white border border-[#EDE9E3] hover:border-[#C9A227] transition-colors"
               >
-                <Shield className="w-8 h-8 text-[#8B1538] flex-shrink-0 mt-1" />
+                <Shield className="w-8 h-8 text-[#C9A227] flex-shrink-0 mt-1" />
                 <div>
                   <h3 className="font-display text-lg text-[#1A1A1A] mb-2">{right.title}</h3>
                   <p className="text-sm text-[#7D8471]">{right.description}</p>
@@ -221,11 +221,11 @@ export default function RentingGuidePage() {
                 className="bg-white border border-[#EDE9E3] p-6"
               >
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-[#8B1538]/10 flex items-center justify-center flex-shrink-0">
-                    {idx === 0 && <FileText className="w-6 h-6 text-[#8B1538]" />}
-                    {idx === 1 && <Search className="w-6 h-6 text-[#8B1538]" />}
-                    {idx === 2 && <Home className="w-6 h-6 text-[#8B1538]" />}
-                    {idx === 3 && <FileText className="w-6 h-6 text-[#8B1538]" />}
+                  <div className="w-12 h-12 bg-[#C9A227]/10 flex items-center justify-center flex-shrink-0">
+                    {idx === 0 && <FileText className="w-6 h-6 text-[#C9A227]" />}
+                    {idx === 1 && <Search className="w-6 h-6 text-[#C9A227]" />}
+                    {idx === 2 && <Home className="w-6 h-6 text-[#C9A227]" />}
+                    {idx === 3 && <FileText className="w-6 h-6 text-[#C9A227]" />}
                   </div>
                   <div>
                     <h3 className="font-display text-lg text-[#1A1A1A] mb-2">{tip.title}</h3>
@@ -250,7 +250,7 @@ export default function RentingGuidePage() {
             </p>
             <Link
               href="/faq"
-              className="inline-flex items-center gap-2 text-[#8B1538] font-medium hover:underline"
+              className="inline-flex items-center gap-2 text-[#C9A227] font-medium hover:underline"
             >
               View All FAQs
               <ArrowRight className="w-4 h-4" />
@@ -302,7 +302,7 @@ export default function RentingGuidePage() {
           <div className="flex flex-wrap gap-4 justify-center">
             <Link
               href="/properties?type=RENT"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#8B1538] text-white font-medium hover:bg-[#6B0F2B] transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[#C9A227] text-white font-medium hover:bg-[#A6851E] transition-colors"
             >
               <Search className="w-5 h-5" />
               Browse Rentals

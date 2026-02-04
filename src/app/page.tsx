@@ -213,7 +213,7 @@ export default function HomePage() {
               </div>
             </div>
           )}
-          <div className="absolute top-2 right-2 w-8 h-8 bg-[#8B1538] flex items-center justify-center opacity-80">
+          <div className="absolute top-2 right-2 w-8 h-8 bg-[#C9A227] flex items-center justify-center opacity-80">
             <Edit3 className="w-4 h-4 text-white" />
           </div>
         </div>
@@ -263,7 +263,7 @@ export default function HomePage() {
     
     return (
       <div className="absolute top-4 right-4 z-50 flex items-center gap-2">
-        <div className="px-3 py-1.5 bg-[#8B1538] text-white text-xs font-medium flex items-center gap-2">
+        <div className="px-3 py-1.5 bg-[#C9A227] text-white text-xs font-medium flex items-center gap-2">
           <GripVertical className="w-3 h-3" />
           {sectionName}
         </div>

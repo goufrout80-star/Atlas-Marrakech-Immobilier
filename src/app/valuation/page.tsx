@@ -94,8 +94,8 @@ export default function ValuationPage() {
               animate={{ opacity: 1, y: 0 }}
               className="text-center mb-12"
             >
-              <div className="w-16 h-16 bg-[#8B1538]/10 mx-auto mb-6 flex items-center justify-center">
-                <TrendingUp className="w-8 h-8 text-[#8B1538]" />
+              <div className="w-16 h-16 bg-[#C9A227]/10 mx-auto mb-6 flex items-center justify-center">
+                <TrendingUp className="w-8 h-8 text-[#C9A227]" />
               </div>
               <h1 className="font-display text-3xl md:text-4xl text-[#1A1A1A] mb-4">
                 Your Property Estimate
@@ -113,7 +113,7 @@ export default function ValuationPage() {
                     {valuation.low.toLocaleString()} MAD
                   </p>
                 </div>
-                <div className="text-center p-4 bg-[#8B1538] text-white">
+                <div className="text-center p-4 bg-[#C9A227] text-white">
                   <p className="text-sm opacity-80 mb-1">Estimated Value</p>
                   <p className="font-display text-2xl">
                     {valuation.mid.toLocaleString()} MAD
@@ -151,7 +151,7 @@ export default function ValuationPage() {
               </div>
             </div>
 
-            <div className="bg-[#8B1538]/5 border border-[#8B1538]/20 p-6 mb-8">
+            <div className="bg-[#C9A227]/5 border border-[#C9A227]/20 p-6 mb-8">
               <h3 className="font-display text-lg text-[#1A1A1A] mb-2">
                 Want a More Accurate Valuation?
               </h3>
@@ -161,7 +161,7 @@ export default function ValuationPage() {
               </p>
               <Link
                 href="/contact?subject=valuation"
-                className="inline-flex items-center gap-2 text-[#8B1538] font-medium hover:underline"
+                className="inline-flex items-center gap-2 text-[#C9A227] font-medium hover:underline"
               >
                 Request Expert Valuation
                 <ArrowRight className="w-4 h-4" />
@@ -180,7 +180,7 @@ export default function ValuationPage() {
               </button>
               <Link
                 href="/sell"
-                className="flex-1 py-4 bg-[#8B1538] text-white font-medium text-center hover:bg-[#6B0F2B] transition-colors"
+                className="flex-1 py-4 bg-[#C9A227] text-white font-medium text-center hover:bg-[#A6851E] transition-colors"
               >
                 Sell With Us
               </Link>
@@ -203,7 +203,7 @@ export default function ValuationPage() {
           <motion.span
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-[#8B1538] text-xs tracking-[0.3em] uppercase mb-4 block"
+            className="text-[#C9A227] text-xs tracking-[0.3em] uppercase mb-4 block"
           >
             Free Tool
           </motion.span>
@@ -233,13 +233,13 @@ export default function ValuationPage() {
             {[1, 2, 3].map((s) => (
               <div key={s} className="flex items-center">
                 <div className={`w-8 h-8 flex items-center justify-center font-display ${
-                  step >= s ? 'bg-[#8B1538] text-white' : 'bg-[#F8F6F3] text-[#7D8471]'
+                  step >= s ? 'bg-[#C9A227] text-white' : 'bg-[#F8F6F3] text-[#7D8471]'
                 }`}>
                   {step > s ? <CheckCircle className="w-5 h-5" /> : s}
                 </div>
                 {s < 3 && (
                   <div className={`w-20 sm:w-32 h-1 mx-2 ${
-                    step > s ? 'bg-[#8B1538]' : 'bg-[#EDE9E3]'
+                    step > s ? 'bg-[#C9A227]' : 'bg-[#EDE9E3]'
                   }`} />
                 )}
               </div>
@@ -270,8 +270,8 @@ export default function ValuationPage() {
                       onClick={() => setFormData({ ...formData, propertyType: type.id })}
                       className={`p-4 flex flex-col items-center gap-2 border transition-all ${
                         formData.propertyType === type.id
-                          ? 'bg-[#8B1538] text-white border-[#8B1538]'
-                          : 'bg-white border-[#EDE9E3] hover:border-[#8B1538]'
+                          ? 'bg-[#C9A227] text-white border-[#C9A227]'
+                          : 'bg-white border-[#EDE9E3] hover:border-[#C9A227]'
                       }`}
                     >
                       <type.icon className="w-6 h-6" />
@@ -289,7 +289,7 @@ export default function ValuationPage() {
                   <select
                     value={formData.location}
                     onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                    className="w-full px-4 py-3 bg-white border border-[#EDE9E3] focus:outline-none focus:border-[#8B1538]"
+                    className="w-full px-4 py-3 bg-white border border-[#EDE9E3] focus:outline-none focus:border-[#C9A227]"
                   >
                     <option value="">Select city</option>
                     <option value="Marrakech">Marrakech</option>
@@ -309,7 +309,7 @@ export default function ValuationPage() {
                     value={formData.neighborhood}
                     onChange={(e) => setFormData({ ...formData, neighborhood: e.target.value })}
                     placeholder="e.g., Gueliz, Hivernage"
-                    className="w-full px-4 py-3 bg-white border border-[#EDE9E3] focus:outline-none focus:border-[#8B1538]"
+                    className="w-full px-4 py-3 bg-white border border-[#EDE9E3] focus:outline-none focus:border-[#C9A227]"
                   />
                 </div>
               </div>
@@ -317,7 +317,7 @@ export default function ValuationPage() {
               <button
                 onClick={() => setStep(2)}
                 disabled={!formData.propertyType || !formData.location}
-                className="w-full py-4 bg-[#8B1538] text-white font-medium hover:bg-[#6B0F2B] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full py-4 bg-[#C9A227] text-white font-medium hover:bg-[#A6851E] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Continue
               </button>
@@ -344,7 +344,7 @@ export default function ValuationPage() {
                       value={formData.size}
                       onChange={(e) => setFormData({ ...formData, size: e.target.value })}
                       placeholder="150"
-                      className="w-full pl-10 pr-4 py-3 bg-white border border-[#EDE9E3] focus:outline-none focus:border-[#8B1538]"
+                      className="w-full pl-10 pr-4 py-3 bg-white border border-[#EDE9E3] focus:outline-none focus:border-[#C9A227]"
                     />
                   </div>
                 </div>
@@ -359,7 +359,7 @@ export default function ValuationPage() {
                       value={formData.yearBuilt}
                       onChange={(e) => setFormData({ ...formData, yearBuilt: e.target.value })}
                       placeholder="2020"
-                      className="w-full pl-10 pr-4 py-3 bg-white border border-[#EDE9E3] focus:outline-none focus:border-[#8B1538]"
+                      className="w-full pl-10 pr-4 py-3 bg-white border border-[#EDE9E3] focus:outline-none focus:border-[#C9A227]"
                     />
                   </div>
                 </div>
@@ -372,7 +372,7 @@ export default function ValuationPage() {
                     <select
                       value={formData.bedrooms}
                       onChange={(e) => setFormData({ ...formData, bedrooms: e.target.value })}
-                      className="w-full pl-10 pr-4 py-3 bg-white border border-[#EDE9E3] focus:outline-none focus:border-[#8B1538]"
+                      className="w-full pl-10 pr-4 py-3 bg-white border border-[#EDE9E3] focus:outline-none focus:border-[#C9A227]"
                     >
                       <option value="">Select</option>
                       {[1, 2, 3, 4, 5, 6, '7+'].map((n) => (
@@ -390,7 +390,7 @@ export default function ValuationPage() {
                     <select
                       value={formData.bathrooms}
                       onChange={(e) => setFormData({ ...formData, bathrooms: e.target.value })}
-                      className="w-full pl-10 pr-4 py-3 bg-white border border-[#EDE9E3] focus:outline-none focus:border-[#8B1538]"
+                      className="w-full pl-10 pr-4 py-3 bg-white border border-[#EDE9E3] focus:outline-none focus:border-[#C9A227]"
                     >
                       <option value="">Select</option>
                       {[1, 2, 3, 4, 5, '6+'].map((n) => (
@@ -412,8 +412,8 @@ export default function ValuationPage() {
                       onClick={() => setFormData({ ...formData, condition: condition.id })}
                       className={`p-4 text-left border transition-all ${
                         formData.condition === condition.id
-                          ? 'bg-[#8B1538] text-white border-[#8B1538]'
-                          : 'bg-white border-[#EDE9E3] hover:border-[#8B1538]'
+                          ? 'bg-[#C9A227] text-white border-[#C9A227]'
+                          : 'bg-white border-[#EDE9E3] hover:border-[#C9A227]'
                       }`}
                     >
                       <span className="text-sm font-medium">{condition.label}</span>
@@ -432,7 +432,7 @@ export default function ValuationPage() {
                 <button
                   onClick={() => setStep(3)}
                   disabled={!formData.size || !formData.bedrooms || !formData.condition}
-                  className="flex-1 py-4 bg-[#8B1538] text-white font-medium hover:bg-[#6B0F2B] transition-colors disabled:opacity-50"
+                  className="flex-1 py-4 bg-[#C9A227] text-white font-medium hover:bg-[#A6851E] transition-colors disabled:opacity-50"
                 >
                   Continue
                 </button>
@@ -459,8 +459,8 @@ export default function ValuationPage() {
                       onClick={() => toggleFeature(feature)}
                       className={`p-3 text-sm font-medium border transition-all ${
                         formData.features.includes(feature)
-                          ? 'bg-[#8B1538] text-white border-[#8B1538]'
-                          : 'bg-white border-[#EDE9E3] hover:border-[#8B1538]'
+                          ? 'bg-[#C9A227] text-white border-[#C9A227]'
+                          : 'bg-white border-[#EDE9E3] hover:border-[#C9A227]'
                       }`}
                     >
                       {feature}
@@ -478,7 +478,7 @@ export default function ValuationPage() {
                 </button>
                 <button
                   onClick={handleSubmit}
-                  className="flex-1 py-4 bg-[#8B1538] text-white font-medium hover:bg-[#6B0F2B] transition-colors"
+                  className="flex-1 py-4 bg-[#C9A227] text-white font-medium hover:bg-[#A6851E] transition-colors"
                 >
                   Get Estimate
                 </button>

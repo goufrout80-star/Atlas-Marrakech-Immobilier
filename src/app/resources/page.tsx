@@ -125,7 +125,7 @@ export default function ResourcesPage() {
             <motion.span
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-[#8B1538] text-xs tracking-[0.3em] uppercase mb-4 block"
+              className="text-[#C9A227] text-xs tracking-[0.3em] uppercase mb-4 block"
             >
               Knowledge Center
             </motion.span>
@@ -160,7 +160,7 @@ export default function ResourcesPage() {
                 placeholder="Search resources..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-4 bg-white border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#8B1538]"
+                className="w-full pl-12 pr-4 py-4 bg-white border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#C9A227]"
               />
             </motion.div>
           </div>
@@ -176,7 +176,7 @@ export default function ResourcesPage() {
                   href={link.href}
                   className="p-4 bg-[#F8F6F3] hover:bg-[#EDE9E3] transition-colors group"
                 >
-                  <link.icon className="w-6 h-6 text-[#8B1538] mb-2" />
+                  <link.icon className="w-6 h-6 text-[#C9A227] mb-2" />
                   <p className="font-medium text-[#1A1A1A] text-sm">{link.title}</p>
                   <p className="text-xs text-[#7D8471]">{link.description}</p>
                 </Link>
@@ -195,7 +195,7 @@ export default function ResourcesPage() {
                   onClick={() => setActiveCategory(category)}
                   className={`px-4 py-2 text-sm font-medium transition-colors ${
                     activeCategory === category
-                      ? 'bg-[#8B1538] text-white'
+                      ? 'bg-[#C9A227] text-white'
                       : 'bg-[#F8F6F3] text-[#4A4A4A] hover:bg-[#EDE9E3]'
                   }`}
                 >
@@ -221,7 +221,7 @@ export default function ResourcesPage() {
                     setSearchQuery('');
                     setActiveCategory('All');
                   }}
-                  className="px-6 py-3 bg-[#8B1538] text-white font-medium hover:bg-[#6B0F2B] transition-colors"
+                  className="px-6 py-3 bg-[#C9A227] text-white font-medium hover:bg-[#A6851E] transition-colors"
                 >
                   Clear Filters
                 </button>
@@ -236,7 +236,7 @@ export default function ResourcesPage() {
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: idx * 0.1 }}
-                      className="bg-white border border-[#EDE9E3] overflow-hidden group hover:border-[#8B1538] transition-colors"
+                      className="bg-white border border-[#EDE9E3] overflow-hidden group hover:border-[#C9A227] transition-colors"
                     >
                       <div className="relative">
                         <img
@@ -245,7 +245,7 @@ export default function ResourcesPage() {
                           className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                         <div className="absolute top-4 right-4">
-                          <span className="px-3 py-1 bg-[#8B1538] text-white text-xs font-medium capitalize">
+                          <span className="px-3 py-1 bg-[#C9A227] text-white text-xs font-medium capitalize">
                             {resource.type}
                           </span>
                         </div>
@@ -255,10 +255,10 @@ export default function ResourcesPage() {
                       </div>
                       
                       <div className="p-6">
-                        <span className="text-xs text-[#8B1538] font-medium uppercase tracking-wide">
+                        <span className="text-xs text-[#C9A227] font-medium uppercase tracking-wide">
                           {resource.category}
                         </span>
-                        <h3 className="font-display text-lg text-[#1A1A1A] mt-2 mb-3 group-hover:text-[#8B1538] transition-colors">
+                        <h3 className="font-display text-lg text-[#1A1A1A] mt-2 mb-3 group-hover:text-[#C9A227] transition-colors">
                           {resource.title}
                         </h3>
                         <p className="text-[#7D8471] text-sm mb-4 line-clamp-3">
@@ -273,7 +273,7 @@ export default function ResourcesPage() {
                         
                         <Link
                           href={resource.href}
-                          className="inline-flex items-center gap-2 text-[#8B1538] font-medium hover:underline"
+                          className="inline-flex items-center gap-2 text-[#C9A227] font-medium hover:underline"
                         >
                           Read More
                           <ArrowRight className="w-4 h-4" />
@@ -299,11 +299,11 @@ export default function ResourcesPage() {
               <input
                 type="email"
                 placeholder="Enter your email"
-                className="flex-1 px-4 py-3 bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:border-[#8B1538]/50 transition-colors"
+                className="flex-1 px-4 py-3 bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:border-[#C9A227]/50 transition-colors"
               />
               <button
                 type="submit"
-                className="px-6 py-3 bg-[#8B1538] text-white font-medium hover:bg-[#6B0F2B] transition-colors"
+                className="px-6 py-3 bg-[#C9A227] text-white font-medium hover:bg-[#A6851E] transition-colors"
               >
                 Subscribe
               </button>
