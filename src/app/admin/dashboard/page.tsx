@@ -9,6 +9,7 @@ import {
   Eye, Clock, AlertTriangle, BarChart3, Settings, Shield, Plus
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import { useI18n } from '@/context/I18nContext';
 import { Navbar } from '@/components/layout/Navbar';
 import { formatPrice } from '@/lib/utils';
 
@@ -51,6 +52,7 @@ const MOCK_RECENT_ACTIVITY = [
 
 export default function AdminDashboard() {
   const { user, isAuthenticated, isLoading } = useAuth();
+  const { t } = useI18n();
   const router = useRouter();
 
   useEffect(() => {
@@ -100,10 +102,10 @@ export default function AdminDashboard() {
                 </div>
                 <div>
                   <span className="text-[#7D8471] text-xs tracking-[0.3em] uppercase block">
-                    Administrator
+                    {t('admin.administrator')}
                   </span>
                   <h1 className="font-display text-2xl md:text-3xl text-[#1A1A1A]">
-                    Admin Dashboard
+                    {t('admin.admin_dashboard')}
                   </h1>
                 </div>
               </div>
@@ -116,12 +118,12 @@ export default function AdminDashboard() {
             >
               <button className="px-4 py-2 border border-[#EDE9E3] text-[#1A1A1A] text-sm hover:border-[#1A1A1A] transition-colors flex items-center gap-2">
                 <BarChart3 className="w-4 h-4" />
-                Reports
+                {t('admin.reports')}
               </button>
               <Link href="/admin/settings">
                 <button className="px-4 py-2 border border-[#EDE9E3] text-[#1A1A1A] text-sm hover:border-[#1A1A1A] transition-colors flex items-center gap-2">
                   <Settings className="w-4 h-4" />
-                  Settings
+                  {t('admin.settings')}
                 </button>
               </Link>
             </motion.div>

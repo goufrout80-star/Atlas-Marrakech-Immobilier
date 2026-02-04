@@ -420,14 +420,25 @@
   },
   "admin": {
     "admin_dashboard": "Tableau de bord admin",
+    "administrator": "Administrateur",
     "manage_properties": "Gérer les propriétés",
     "manage_users": "Gérer les utilisateurs",
     "manage_agents": "Gérer les agents",
     "settings": "Paramètres",
     "analytics": "Analytiques",
+    "reports": "Rapports",
     "add_property": "Ajouter une propriété",
     "edit_property": "Modifier la propriété",
-    "delete_property": "Supprimer la propriété"
+    "delete_property": "Supprimer la propriété",
+    "total_users": "Total utilisateurs",
+    "active_listings": "Annonces actives",
+    "total_revenue": "Revenu total",
+    "monthly_views": "Vues mensuelles",
+    "pending_approvals": "Approbations en attente",
+    "recent_activity": "Activité récente",
+    "approve": "Approuver",
+    "reject": "Rejeter",
+    "view": "Voir"
   },
   "footer": {
     "company_description": "L'agence immobilière de luxe de premier plan au Maroc. Nous connectons les acheteurs exigeants avec des propriétés exceptionnelles.",

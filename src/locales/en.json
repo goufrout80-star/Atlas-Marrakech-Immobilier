@@ -421,14 +421,25 @@
   },
   "admin": {
     "admin_dashboard": "Admin Dashboard",
+    "administrator": "Administrator",
     "manage_properties": "Manage Properties",
     "manage_users": "Manage Users",
     "manage_agents": "Manage Agents",
     "settings": "Settings",
     "analytics": "Analytics",
+    "reports": "Reports",
     "add_property": "Add Property",
     "edit_property": "Edit Property",
-    "delete_property": "Delete Property"
+    "delete_property": "Delete Property",
+    "total_users": "Total Users",
+    "active_listings": "Active Listings",
+    "total_revenue": "Total Revenue",
+    "monthly_views": "Monthly Views",
+    "pending_approvals": "Pending Approvals",
+    "recent_activity": "Recent Activity",
+    "approve": "Approve",
+    "reject": "Reject",
+    "view": "View"
   },
   "footer": {
     "company_description": "Morocco's premier luxury real estate agency. We connect discerning buyers with exceptional properties.",

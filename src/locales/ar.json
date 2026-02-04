@@ -420,14 +420,25 @@
   },
   "admin": {
     "admin_dashboard": "لوحة تحكم المسؤول",
+    "administrator": "المسؤول",
     "manage_properties": "إدارة العقارات",
     "manage_users": "إدارة المستخدمين",
     "manage_agents": "إدارة الوكلاء",
     "settings": "الإعدادات",
     "analytics": "التحليلات",
+    "reports": "التقارير",
     "add_property": "إضافة عقار",
     "edit_property": "تعديل العقار",
-    "delete_property": "حذف العقار"
+    "delete_property": "حذف العقار",
+    "total_users": "إجمالي المستخدمين",
+    "active_listings": "القوائم النشطة",
+    "total_revenue": "إجمالي الإيرادات",
+    "monthly_views": "المشاهدات الشهرية",
+    "pending_approvals": "الموافقات المعلقة",
+    "recent_activity": "النشاط الأخير",
+    "approve": "موافقة",
+    "reject": "رفض",
+    "view": "عرض"
   },
   "footer": {
     "company_description": "وكالة العقارات الفاخرة الرائدة في المغرب. نربط المشترين المميزين بعقارات استثنائية.",
