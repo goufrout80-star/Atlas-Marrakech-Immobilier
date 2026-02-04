@@ -139,7 +139,13 @@
     "monthly_payment": "Paiement mensuel",
     "total_payment": "Paiement total",
     "total_interest": "Intérêts totaux",
-    "calculate": "Calculer"
+    "calculate": "Calculer",
+    "disclaimer": "Ce calculateur fournit uniquement des estimations. Les taux et conditions réels peuvent varier. Contactez-nous pour des conseils hypothécaires personnalisés.",
+    "per_month": "par mois pendant",
+    "loan_amount": "Montant du prêt",
+    "payment_breakdown": "Répartition du paiement",
+    "principal": "Capital",
+    "interest": "Intérêts"
   },
   "agents": {
     "our_agents": "Nos Agents",

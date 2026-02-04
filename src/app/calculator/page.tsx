@@ -221,8 +221,7 @@ export default function CalculatorPage() {
               <div className="p-4 bg-[#C9A227]/5 border border-[#C9A227]/20 flex items-start gap-3">
                 <Info className="w-5 h-5 text-[#C9A227] flex-shrink-0 mt-0.5" />
                 <p className="text-sm text-[#4A4A4A]">
-                  This calculator provides estimates only. Actual rates and terms may vary. 
-                  Contact us for personalized mortgage advice.
+                  {t('calculator.disclaimer')}
                 </p>
               </div>
             </div>
@@ -230,34 +229,34 @@ export default function CalculatorPage() {
             {/* Results Section */}
             <div>
               <div className="bg-[#1A1A1A] p-6 lg:p-8 mb-6">
-                <h3 className="text-white/60 text-sm uppercase tracking-wide mb-2">Monthly Payment</h3>
+                <h3 className="text-white/60 text-sm uppercase tracking-wide mb-2">{t('calculator.monthly_payment')}</h3>
                 <p className="font-display text-4xl lg:text-5xl text-white">
                   {formatCurrency(calculations.monthlyPayment)}
                 </p>
-                <p className="text-white/40 text-sm mt-2">per month for {loanTerm} years</p>
+                <p className="text-white/40 text-sm mt-2">{t('calculator.per_month')} {loanTerm} {t('calculator.years')}</p>
               </div>
 
               <div className="grid grid-cols-2 gap-4 mb-6">
                 <div className="bg-white border border-[#EDE9E3] p-5">
-                  <p className="text-[#7D8471] text-sm mb-1">Loan Amount</p>
+                  <p className="text-[#7D8471] text-sm mb-1">{t('calculator.loan_amount')}</p>
                   <p className="font-display text-xl text-[#1A1A1A]">
                     {formatCurrency(calculations.principal)}
                   </p>
                 </div>
                 <div className="bg-white border border-[#EDE9E3] p-5">
-                  <p className="text-[#7D8471] text-sm mb-1">Down Payment</p>
+                  <p className="text-[#7D8471] text-sm mb-1">{t('calculator.down_payment')}</p>
                   <p className="font-display text-xl text-[#1A1A1A]">
                     {formatCurrency(calculations.downPaymentAmount)}
                   </p>
                 </div>
                 <div className="bg-white border border-[#EDE9E3] p-5">
-                  <p className="text-[#7D8471] text-sm mb-1">Total Interest</p>
+                  <p className="text-[#7D8471] text-sm mb-1">{t('calculator.total_interest')}</p>
                   <p className="font-display text-xl text-[#C9A227]">
                     {formatCurrency(calculations.totalInterest)}
                   </p>
                 </div>
                 <div className="bg-white border border-[#EDE9E3] p-5">
-                  <p className="text-[#7D8471] text-sm mb-1">Total Payment</p>
+                  <p className="text-[#7D8471] text-sm mb-1">{t('calculator.total_payment')}</p>
                   <p className="font-display text-xl text-[#1A1A1A]">
                     {formatCurrency(calculations.totalPayment)}
                   </p>
@@ -266,7 +265,7 @@ export default function CalculatorPage() {
 
               {/* Payment Breakdown Visual */}
               <div className="bg-white border border-[#EDE9E3] p-6">
-                <h3 className="font-display text-lg text-[#1A1A1A] mb-4">Payment Breakdown</h3>
+                <h3 className="font-display text-lg text-[#1A1A1A] mb-4">{t('calculator.payment_breakdown')}</h3>
                 <div className="h-4 flex overflow-hidden mb-4">
                   <div 
                     className="bg-[#C9A227] h-full"
@@ -280,11 +279,11 @@ export default function CalculatorPage() {
                 <div className="flex justify-between text-sm">
                   <div className="flex items-center gap-2">
                     <div className="w-3 h-3 bg-[#C9A227]" />
-                    <span className="text-[#7D8471]">Principal</span>
+                    <span className="text-[#7D8471]">{t('calculator.principal')}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <div className="w-3 h-3 bg-[#C4A35A]" />
-                    <span className="text-[#7D8471]">Interest</span>
+                    <span className="text-[#7D8471]">{t('calculator.interest')}</span>
                   </div>
                 </div>
               </div>

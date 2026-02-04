@@ -139,7 +139,13 @@
     "monthly_payment": "Monthly Payment",
     "total_payment": "Total Payment",
     "total_interest": "Total Interest",
-    "calculate": "Calculate"
+    "calculate": "Calculate",
+    "disclaimer": "This calculator provides estimates only. Actual rates and terms may vary. Contact us for personalized mortgage advice.",
+    "per_month": "per month for",
+    "loan_amount": "Loan Amount",
+    "payment_breakdown": "Payment Breakdown",
+    "principal": "Principal",
+    "interest": "Interest"
   },
   "agents": {
     "our_agents": "Our Agents",

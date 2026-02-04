@@ -139,7 +139,13 @@
     "monthly_payment": "الدفعة الشهرية",
     "total_payment": "إجمالي المدفوعات",
     "total_interest": "إجمالي الفوائد",
-    "calculate": "احسب"
+    "calculate": "احسب",
+    "disclaimer": "توفر هذه الحاسبة تقديرات فقط. قد تختلف المعدلات والشروط الفعلية. اتصل بنا للحصول على استشارة رهن عقاري مخصصة.",
+    "per_month": "شهرياً لمدة",
+    "loan_amount": "مبلغ القرض",
+    "payment_breakdown": "تفصيل الدفعات",
+    "principal": "الأصل",
+    "interest": "الفائدة"
   },
   "agents": {
     "our_agents": "وكلاؤنا",
