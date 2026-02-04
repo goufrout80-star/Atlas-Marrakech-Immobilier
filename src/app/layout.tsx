@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Playfair_Display, DM_Sans, Cairo } from "next/font/google";
+import { Playfair_Display, DM_Sans, Noto_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 import { SiteConfigProvider } from "@/context/SiteConfigContext";
@@ -21,9 +21,9 @@ const dmSans = DM_Sans({
   weight: ["400", "500", "600", "700"],
 });
 
-const cairo = Cairo({
-  subsets: ["arabic", "latin"],
-  variable: "--font-cairo",
+const notoArabic = Noto_Sans_Arabic({
+  subsets: ["arabic"],
+  variable: "--font-arabic",
   display: "swap",
   weight: ["400", "500", "600", "700"],
 });
@@ -41,7 +41,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr">
-      <body className={`${playfair.variable} ${dmSans.variable} ${cairo.variable} antialiased`}>
+      <body className={`${playfair.variable} ${dmSans.variable} ${notoArabic.variable} antialiased`}>
         <AuthProvider>
           <I18nProvider>
             <PropertiesProvider>
