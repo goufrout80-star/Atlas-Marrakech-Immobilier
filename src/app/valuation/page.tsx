@@ -12,6 +12,7 @@ import { Footer } from '@/components/layout/Footer';
 import { useI18n } from '@/context/I18nContext';
 
 export default function ValuationPage() {
+  const { t } = useI18n();
   const [step, setStep] = useState(1);
   const [showResult, setShowResult] = useState(false);
   const [formData, setFormData] = useState({
@@ -98,29 +99,29 @@ export default function ValuationPage() {
                 <TrendingUp className="w-8 h-8 text-[#C9A227]" />
               </div>
               <h1 className="font-display text-3xl md:text-4xl text-[#1A1A1A] mb-4">
-                Your Property Estimate
+                {t('valuation.your_estimate')}
               </h1>
               <p className="text-[#7D8471]">
-                Based on the information you provided, here's our estimated value range.
+                {t('valuation.estimate_description')}
               </p>
             </motion.div>
 
             <div className="bg-white border border-[#EDE9E3] p-8 mb-8">
               <div className="grid grid-cols-3 gap-4 mb-8">
                 <div className="text-center p-4 bg-[#F8F6F3]">
-                  <p className="text-sm text-[#7D8471] mb-1">Low Estimate</p>
+                  <p className="text-sm text-[#7D8471] mb-1">{t('valuation.low_estimate')}</p>
                   <p className="font-display text-xl text-[#1A1A1A]">
                     {valuation.low.toLocaleString()} MAD
                   </p>
                 </div>
                 <div className="text-center p-4 bg-[#C9A227] text-white">
-                  <p className="text-sm opacity-80 mb-1">Estimated Value</p>
+                  <p className="text-sm opacity-80 mb-1">{t('valuation.estimated_value')}</p>
                   <p className="font-display text-2xl">
                     {valuation.mid.toLocaleString()} MAD
                   </p>
                 </div>
                 <div className="text-center p-4 bg-[#F8F6F3]">
-                  <p className="text-sm text-[#7D8471] mb-1">High Estimate</p>
+                  <p className="text-sm text-[#7D8471] mb-1">{t('valuation.high_estimate')}</p>
                   <p className="font-display text-xl text-[#1A1A1A]">
                     {valuation.high.toLocaleString()} MAD
                   </p>
@@ -129,23 +130,23 @@ export default function ValuationPage() {
 
               <div className="space-y-4 text-sm text-[#7D8471]">
                 <div className="flex justify-between py-2 border-b border-[#EDE9E3]">
-                  <span>Property Type</span>
+                  <span>{t('valuation.property_type')}</span>
                   <span className="font-medium text-[#1A1A1A] capitalize">{formData.propertyType}</span>
                 </div>
                 <div className="flex justify-between py-2 border-b border-[#EDE9E3]">
-                  <span>Location</span>
+                  <span>{t('valuation.location')}</span>
                   <span className="font-medium text-[#1A1A1A]">{formData.location}</span>
                 </div>
                 <div className="flex justify-between py-2 border-b border-[#EDE9E3]">
-                  <span>Size</span>
+                  <span>{t('valuation.size')}</span>
                   <span className="font-medium text-[#1A1A1A]">{formData.size} m²</span>
                 </div>
                 <div className="flex justify-between py-2 border-b border-[#EDE9E3]">
-                  <span>Bedrooms / Bathrooms</span>
+                  <span>{t('valuation.bedrooms_bathrooms')}</span>
                   <span className="font-medium text-[#1A1A1A]">{formData.bedrooms} / {formData.bathrooms}</span>
                 </div>
                 <div className="flex justify-between py-2">
-                  <span>Condition</span>
+                  <span>{t('valuation.condition')}</span>
                   <span className="font-medium text-[#1A1A1A] capitalize">{formData.condition?.replace('-', ' ')}</span>
                 </div>
               </div>
@@ -153,17 +154,16 @@ export default function ValuationPage() {
 
             <div className="bg-[#C9A227]/5 border border-[#C9A227]/20 p-6 mb-8">
               <h3 className="font-display text-lg text-[#1A1A1A] mb-2">
-                Want a More Accurate Valuation?
+                {t('valuation.want_accurate')}
               </h3>
               <p className="text-sm text-[#7D8471] mb-4">
-                Our experts can provide a detailed, in-person valuation for free. 
-                We'll analyze your property's unique features and market position.
+                {t('valuation.accurate_desc')}
               </p>
               <Link
                 href="/contact?subject=valuation"
                 className="inline-flex items-center gap-2 text-[#C9A227] font-medium hover:underline"
               >
-                Request Expert Valuation
+                {t('valuation.request_expert')}
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -176,13 +176,13 @@ export default function ValuationPage() {
                 }}
                 className="flex-1 py-4 border border-[#1A1A1A] text-[#1A1A1A] font-medium hover:bg-[#1A1A1A] hover:text-white transition-colors"
               >
-                Start Over
+                {t('valuation.start_over')}
               </button>
               <Link
                 href="/sell"
                 className="flex-1 py-4 bg-[#C9A227] text-white font-medium text-center hover:bg-[#A6851E] transition-colors"
               >
-                Sell With Us
+                {t('valuation.sell_with_us')}
               </Link>
             </div>
           </div>

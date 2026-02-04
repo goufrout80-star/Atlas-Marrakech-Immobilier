@@ -12,6 +12,7 @@ import { Footer } from '@/components/layout/Footer';
 import { useI18n } from '@/context/I18nContext';
 
 export default function RentingGuidePage() {
+  const { t } = useI18n();
   const checklist = [
     'Determine your budget and preferred neighborhoods',
     'Research rental market prices in your target area',
@@ -77,7 +78,7 @@ export default function RentingGuidePage() {
                 animate={{ opacity: 1, y: 0 }}
                 className="text-[#C9A227] text-xs tracking-[0.3em] uppercase mb-4 block"
               >
-                Ultimate Guide
+                {t('guide.ultimate_guide')}
               </motion.span>
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
@@ -85,7 +86,7 @@ export default function RentingGuidePage() {
                 transition={{ delay: 0.1 }}
                 className="font-display text-4xl md:text-5xl lg:text-6xl text-white mb-6"
               >
-                Renting a Property<br />in Morocco
+                {t('guide.renting_morocco')}
               </motion.h1>
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
@@ -93,8 +94,7 @@ export default function RentingGuidePage() {
                 transition={{ delay: 0.2 }}
                 className="text-white/60 text-lg mb-8"
               >
-                Everything you need to know about renting in Morocco, from finding the perfect place
-                to understanding your rights as a tenant.
+                {t('guide.renting_hero_desc')}
               </motion.p>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -106,13 +106,13 @@ export default function RentingGuidePage() {
                   href="/properties?type=RENT"
                   className="px-6 py-3 bg-[#C9A227] text-white font-medium hover:bg-[#A6851E] transition-colors"
                 >
-                  Browse Rentals
+                  {t('guide.browse_rentals')}
                 </Link>
                 <Link
                   href="/contact"
                   className="px-6 py-3 border border-white/30 text-white font-medium hover:bg-white/10 transition-colors"
                 >
-                  Get Help
+                  {t('guide.get_help')}
                 </Link>
               </motion.div>
             </div>
@@ -135,10 +135,10 @@ export default function RentingGuidePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="font-display text-3xl md:text-4xl text-[#1A1A1A] mb-4">
-              Your Renting Checklist
+              {t('guide.renting_checklist')}
             </h2>
             <p className="text-[#7D8471] max-w-2xl mx-auto">
-              Follow these steps to rent your new home with confidence.
+              {t('guide.renting_checklist_desc')}
             </p>
           </div>
 
@@ -167,13 +167,13 @@ export default function RentingGuidePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <span className="text-[#C9A227] text-xs tracking-[0.3em] uppercase mb-4 block">
-              Know Your Rights
+              {t('guide.know_your_rights')}
             </span>
             <h2 className="font-display text-3xl md:text-4xl text-[#1A1A1A] mb-4">
-              Tenant Rights in Morocco
+              {t('guide.tenant_rights')}
             </h2>
             <p className="text-[#7D8471] max-w-2xl mx-auto">
-              Understanding your legal protections as a tenant helps ensure a fair and positive renting experience.
+              {t('guide.tenant_rights_desc')}
             </p>
           </div>
 
@@ -203,10 +203,10 @@ export default function RentingGuidePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="font-display text-3xl md:text-4xl text-[#1A1A1A] mb-4">
-              Pro Tips for Renters
+              {t('guide.pro_tips')}
             </h2>
             <p className="text-[#7D8471] max-w-2xl mx-auto">
-              Expert advice to help you find and secure the perfect rental property.
+              {t('guide.pro_tips_desc')}
             </p>
           </div>
 

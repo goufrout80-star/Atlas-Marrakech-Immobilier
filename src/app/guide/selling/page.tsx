@@ -12,6 +12,7 @@ import { Footer } from '@/components/layout/Footer';
 import { useI18n } from '@/context/I18nContext';
 
 export default function SellingGuidePage() {
+  const { t } = useI18n();
   const steps = [
     {
       icon: Home,
@@ -97,7 +98,7 @@ export default function SellingGuidePage() {
                 animate={{ opacity: 1, y: 0 }}
                 className="text-[#C9A227] text-xs tracking-[0.3em] uppercase mb-4 block"
               >
-                Expert Guide
+                {t('guide.expert_guide')}
               </motion.span>
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
@@ -105,7 +106,7 @@ export default function SellingGuidePage() {
                 transition={{ delay: 0.1 }}
                 className="font-display text-4xl md:text-5xl lg:text-6xl text-white mb-6"
               >
-                Selling Your Property<br />for Maximum Value
+                {t('guide.selling_morocco')}
               </motion.h1>
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
@@ -113,8 +114,7 @@ export default function SellingGuidePage() {
                 transition={{ delay: 0.2 }}
                 className="text-white/60 text-lg mb-8"
               >
-                Learn how to sell your property quickly and for the best possible price
-                with our comprehensive selling guide.
+                {t('guide.selling_hero_desc')}
               </motion.p>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -126,13 +126,13 @@ export default function SellingGuidePage() {
                   href="/sell"
                   className="px-6 py-3 bg-[#C9A227] text-white font-medium hover:bg-[#A6851E] transition-colors"
                 >
-                  Get Free Valuation
+                  {t('guide.get_free_valuation')}
                 </Link>
                 <Link
                   href="/contact"
                   className="px-6 py-3 border border-white/30 text-white font-medium hover:bg-white/10 transition-colors"
                 >
-                  Talk to an Expert
+                  {t('guide.talk_expert')}
                 </Link>
               </motion.div>
             </div>
@@ -182,13 +182,13 @@ export default function SellingGuidePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <span className="text-[#C9A227] text-xs tracking-[0.3em] uppercase mb-4 block">
-              The Process
+              {t('guide.the_process')}
             </span>
             <h2 className="font-display text-3xl md:text-4xl text-[#1A1A1A] mb-4">
-              How to Sell Your Property
+              {t('guide.how_to_sell')}
             </h2>
             <p className="text-[#7D8471] max-w-2xl mx-auto">
-              Follow these proven steps to maximize your property's value and sell quickly.
+              {t('guide.how_to_sell_desc')}
             </p>
           </div>
 
@@ -221,10 +221,10 @@ export default function SellingGuidePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="font-display text-3xl md:text-4xl text-[#1A1A1A] mb-4">
-              What Determines Your Home's Value?
+              {t('guide.what_determines_value')}
             </h2>
             <p className="text-[#7D8471] max-w-2xl mx-auto">
-              Several key factors influence how much your property will sell for.
+              {t('guide.value_factors_desc')}
             </p>
           </div>
 
@@ -261,10 +261,10 @@ export default function SellingGuidePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="font-display text-3xl md:text-4xl text-[#1A1A1A] mb-4">
-              Seller Success Tips
+              {t('guide.seller_tips')}
             </h2>
             <p className="text-[#7D8471] max-w-2xl mx-auto">
-              Professional advice to help you get the best price for your property.
+              {t('guide.seller_tips_desc')}
             </p>
           </div>
 
@@ -291,16 +291,16 @@ export default function SellingGuidePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="font-display text-3xl md:text-4xl text-[#1A1A1A] mb-4">
-              Selling Questions Answered
+              {t('guide.selling_questions')}
             </h2>
             <p className="text-[#7D8471] mb-8">
-              Get clarity on common concerns when selling your property.
+              {t('guide.selling_questions_desc')}
             </p>
             <Link
               href="/faq"
               className="inline-flex items-center gap-2 text-[#C9A227] font-medium hover:underline"
             >
-              View All FAQs
+              {t('guide.view_all_faqs')}
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -343,9 +343,9 @@ export default function SellingGuidePage() {
       {/* CTA */}
       <section className="py-16 bg-[#1A1A1A]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="font-display text-3xl text-white mb-4">Ready to Sell?</h2>
+          <h2 className="font-display text-3xl text-white mb-4">{t('guide.ready_to_sell')}</h2>
           <p className="text-white/60 mb-8 max-w-2xl mx-auto">
-            Get a free, no-obligation valuation from our expert team today.
+            {t('guide.ready_to_sell_desc')}
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link

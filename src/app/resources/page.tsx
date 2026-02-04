@@ -85,7 +85,6 @@ const resources: Resource[] = [
   },
 ];
 
-const categories = ['All', 'Buying', 'Selling', 'Renting', 'Investment', 'Financing'];
 
 const typeIcons = {
   guide: BookOpen,
@@ -95,23 +94,33 @@ const typeIcons = {
 };
 
 export default function ResourcesPage() {
+  const { t } = useI18n();
   const [searchQuery, setSearchQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState('All');
+  const [activeCategory, setActiveCategory] = useState('all');
+
+  const categories = [
+    { key: 'all', label: t('resources.all') },
+    { key: 'buying', label: t('resources.buying') },
+    { key: 'selling', label: t('resources.selling') },
+    { key: 'renting', label: t('resources.renting') },
+    { key: 'investment', label: t('resources.investment') },
+    { key: 'financing', label: t('resources.financing') },
+  ];
 
   const filteredResources = resources.filter(resource => {
     const matchesSearch = resource.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          resource.description.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesCategory = activeCategory === 'All' || resource.category === activeCategory;
+    const matchesCategory = activeCategory === 'all' || resource.category.toLowerCase() === activeCategory;
     return matchesSearch && matchesCategory;
   });
 
   const quickLinks = [
-    { icon: Home, title: 'Buying Guide', description: 'Start your home search', href: '/guide/renting' },
-    { icon: TrendingUp, title: 'Selling Guide', description: 'Maximize your sale', href: '/guide/selling' },
-    { icon: Key, title: 'Renting Guide', description: 'Find your rental', href: '/guide/renting' },
-    { icon: Calculator, title: 'Mortgage Calculator', description: 'Plan your budget', href: '/calculator' },
-    { icon: Users, title: 'Find an Agent', description: 'Get expert help', href: '/agents' },
-    { icon: Shield, title: 'Legal Resources', description: 'Know your rights', href: '/faq' },
+    { icon: Home, title: t('resources.buying_guide'), description: t('resources.start_home_search'), href: '/guide/renting' },
+    { icon: TrendingUp, title: t('resources.selling_guide'), description: t('resources.maximize_sale'), href: '/guide/selling' },
+    { icon: Key, title: t('resources.renting_guide'), description: t('resources.find_rental'), href: '/guide/renting' },
+    { icon: Calculator, title: t('resources.mortgage_calculator'), description: t('resources.plan_budget'), href: '/calculator' },
+    { icon: Users, title: t('resources.find_agent'), description: t('resources.get_expert_help'), href: '/agents' },
+    { icon: Shield, title: t('resources.legal_resources'), description: t('resources.know_your_rights'), href: '/faq' },
   ];
 
   return (
@@ -127,7 +136,7 @@ export default function ResourcesPage() {
               animate={{ opacity: 1, y: 0 }}
               className="text-[#C9A227] text-xs tracking-[0.3em] uppercase mb-4 block"
             >
-              Knowledge Center
+              {t('resources.knowledge_center')}
             </motion.span>
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
@@ -135,7 +144,7 @@ export default function ResourcesPage() {
               transition={{ delay: 0.1 }}
               className="font-display text-4xl md:text-5xl lg:text-6xl text-white mb-6"
             >
-              Resources & Guides
+              {t('resources.resources_guides')}
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -143,8 +152,7 @@ export default function ResourcesPage() {
               transition={{ delay: 0.2 }}
               className="text-white/60 max-w-2xl mx-auto text-lg mb-8"
             >
-              Expert advice, market insights, and helpful tools to guide you through
-              every step of your real estate journey.
+              {t('resources.hero_description')}
             </motion.p>
 
             {/* Search */}
@@ -157,7 +165,7 @@ export default function ResourcesPage() {
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#7D8471]" />
               <input
                 type="text"
-                placeholder="Search resources..."
+                placeholder={t('resources.search_placeholder')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-12 pr-4 py-4 bg-white border border-[#EDE9E3] text-[#1A1A1A] focus:outline-none focus:border-[#C9A227]"
@@ -189,17 +197,17 @@ export default function ResourcesPage() {
         <section className="py-6 border-b border-[#EDE9E3] bg-white sticky top-[72px] z-40">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-wrap gap-2 justify-center">
-              {categories.map((category) => (
+              {categories.map((cat) => (
                 <button
-                  key={category}
-                  onClick={() => setActiveCategory(category)}
+                  key={cat.key}
+                  onClick={() => setActiveCategory(cat.key)}
                   className={`px-4 py-2 text-sm font-medium transition-colors ${
-                    activeCategory === category
+                    activeCategory === cat.key
                       ? 'bg-[#C9A227] text-white'
                       : 'bg-[#F8F6F3] text-[#4A4A4A] hover:bg-[#EDE9E3]'
                   }`}
                 >
-                  {category}
+                  {cat.label}
                 </button>
               ))}
             </div>
@@ -212,18 +220,18 @@ export default function ResourcesPage() {
             {filteredResources.length === 0 ? (
               <div className="text-center py-16">
                 <Search className="w-12 h-12 text-[#7D8471] mx-auto mb-4" />
-                <h3 className="font-display text-xl text-[#1A1A1A] mb-2">No resources found</h3>
+                <h3 className="font-display text-xl text-[#1A1A1A] mb-2">{t('resources.no_resources')}</h3>
                 <p className="text-[#7D8471] mb-6">
-                  Try adjusting your search or browse all categories.
+                  {t('resources.no_resources_desc')}
                 </p>
                 <button
                   onClick={() => {
                     setSearchQuery('');
-                    setActiveCategory('All');
+                    setActiveCategory('all');
                   }}
                   className="px-6 py-3 bg-[#C9A227] text-white font-medium hover:bg-[#A6851E] transition-colors"
                 >
-                  Clear Filters
+                  {t('resources.clear_filters')}
                 </button>
               </div>
             ) : (
@@ -275,7 +283,7 @@ export default function ResourcesPage() {
                           href={resource.href}
                           className="inline-flex items-center gap-2 text-[#C9A227] font-medium hover:underline"
                         >
-                          Read More
+                          {t('resources.read_more')}
                           <ArrowRight className="w-4 h-4" />
                         </Link>
                       </div>
@@ -290,22 +298,22 @@ export default function ResourcesPage() {
         {/* Newsletter Signup */}
         <section className="py-16 bg-[#1A1A1A]">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="font-display text-3xl text-white mb-4">Stay Informed</h2>
+            <h2 className="font-display text-3xl text-white mb-4">{t('resources.stay_informed')}</h2>
             <p className="text-white/60 mb-8 max-w-2xl mx-auto">
-              Subscribe to our newsletter for the latest market insights, property guides, and investment opportunities.
+              {t('resources.newsletter_desc')}
             </p>
             
             <form className="flex gap-0 max-w-md mx-auto">
               <input
                 type="email"
-                placeholder="Enter your email"
+                placeholder={t('resources.enter_email')}
                 className="flex-1 px-4 py-3 bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:border-[#C9A227]/50 transition-colors"
               />
               <button
                 type="submit"
                 className="px-6 py-3 bg-[#C9A227] text-white font-medium hover:bg-[#A6851E] transition-colors"
               >
-                Subscribe
+                {t('resources.subscribe')}
               </button>
             </form>
           </div>

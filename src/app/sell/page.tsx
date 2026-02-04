@@ -52,6 +52,7 @@ const benefits = [
 ];
 
 export default function SellPage() {
+  const { t } = useI18n();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -88,7 +89,7 @@ export default function SellPage() {
             animate={{ opacity: 1, y: 0 }}
             className="text-[#C9A227] text-xs tracking-[0.3em] uppercase mb-4 block"
           >
-            Sell With Confidence
+            {t('sell.sell_confidence')}
           </motion.span>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -96,7 +97,7 @@ export default function SellPage() {
             transition={{ delay: 0.1 }}
             className="font-display text-4xl md:text-5xl lg:text-6xl text-white mb-6"
           >
-            Sell Your Property<br />for Top Value
+            {t('sell.sell_title')}
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -104,8 +105,7 @@ export default function SellPage() {
             transition={{ delay: 0.2 }}
             className="text-white/60 max-w-2xl mx-auto text-lg mb-8"
           >
-            Partner with Morocco's leading luxury real estate experts to maximize
-            your property's value and reach qualified buyers worldwide.
+            {t('sell.sell_description')}
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -117,13 +117,13 @@ export default function SellPage() {
               href="#get-started"
               className="px-8 py-4 bg-[#C9A227] text-white font-medium hover:bg-[#A6851E] transition-colors"
             >
-              Get Free Valuation
+              {t('sell.get_free_valuation')}
             </a>
             <Link
               href="/valuation"
               className="px-8 py-4 border border-white/30 text-white font-medium hover:bg-white/10 transition-colors"
             >
-              Instant Estimate
+              {t('sell.instant_estimate')}
             </Link>
           </motion.div>
         </div>
@@ -155,14 +155,13 @@ export default function SellPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <span className="text-[#C9A227] text-xs tracking-[0.3em] uppercase mb-4 block">
-              Our Process
+              {t('sell.our_process')}
             </span>
             <h2 className="font-display text-3xl md:text-4xl text-[#1A1A1A] mb-4">
-              How We Sell Your Property
+              {t('sell.how_we_sell')}
             </h2>
             <p className="text-[#7D8471] max-w-2xl mx-auto">
-              Our streamlined process ensures your property gets maximum exposure
-              and sells at the best possible price.
+              {t('sell.how_we_sell_desc')}
             </p>
           </div>
 
